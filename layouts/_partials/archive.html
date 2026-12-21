@@ -1,0 +1,5 @@
+<main class="neve-main" id="content"> <div class="container archive-container"> <div class="row"> <div class="nv-index-posts blog col"> <div class="nv-page-title-wrap nv-big-title"> <div class="nv-page-title"> <h1>{{ .Title }}</h1> </div> </div> <div class="posts-wrapper">
+{{- range .RegularPages.ByDate.Reverse }}
+<article class="post type-post status-publish format-standard has-post-thumbnail hentry category-{{ .Section }} layout-grid"> <div class="article-content-col"> <div class="content"> <div class="nv-post-thumbnail-wrap img-wrap"><a href="{{ .RelPermalink }}" rel="bookmark" title="{{ .Title }}">{{ with .Params.image }}<img alt="" class="wp-post-image" src="{{ . }}"/>{{ end }}</a></div><div class="excerpt-wrap entry-summary" tabindex="0"><p>{{ .Params.excerpt | default .Title }}{{ if eq .Section "research" }} <a href="{{ .RelPermalink }}" rel="bookmark">Read More »<span class="screen-reader-text">{{ .Title }}</span></a>{{ end }}</p> </div> </div> </div> </article>
+{{- end }}
+</div> <div class="w-100"></div> </div> </div> </div> </main>

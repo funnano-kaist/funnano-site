@@ -1,0 +1,6 @@
+# Hugo 빌드 결과·임시 파일 (저장소에 넣지 않음)
+/public/
+/resources/_gen/
+.hugo_build.lock
+# 이전 스크립트 실행 중 생기는 파일
+__pycache__/

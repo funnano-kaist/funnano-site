@@ -1,0 +1,4 @@
+{{- /* 여러 줄 글(짧은 Markdown) → 줄마다 <br/> */ -}}
+{{- $page := .page -}}{{- $out := slice -}}
+{{- range split .text "\n" }}{{ $out = $out | append ($page.RenderString .) }}{{ end -}}
+{{- return (delimit $out "<br/>") -}}

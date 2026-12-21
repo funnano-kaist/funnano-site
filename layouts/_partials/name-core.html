@@ -1,0 +1,2 @@
+{{- /* "Minjoon Kim†" → "Minjoon Kim" */ -}}
+{{- return (. | replaceRE `[†‡*#]` " " | replaceRE `\s+` " " | strings.TrimSpace) -}}

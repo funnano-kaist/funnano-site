@@ -1,0 +1,3 @@
+{{- /* 뉴스: 최신 달이 위. 같은 달 안에서는 weight가 작은 것이 위 (없으면 맨 위) */ -}}
+{{- $s := site.GetPage "/news" -}}
+{{- return $s.RegularPages.ByWeight.Reverse.ByDate.Reverse -}}

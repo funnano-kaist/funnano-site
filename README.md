@@ -1,0 +1,87 @@
+# funnano-site
+
+KAIST 신소재공학과 정연식 교수 연구실(FUNNANO) 홈페이지의 정적 사이트 원본.
+WordPress 사이트(`funnano.kaist.ac.kr`)를 옮긴 것이다. 디자인은 옛 화면 그대로(D12), WordPress 흔적(버전 표시·플러그인 경로·스크립트)만 뺐다.
+
+- 계획·결정: `../01_docs/60_renewal/static-site-plan.md`, `../01_docs/00_overview/decisions.md` (D05, D09–D15)
+- 데이터 형식: `../01_docs/30_content/content-model.md` §3
+- 1단계 이전 검증: `../01_docs/50_verification/reports/2026-12-21_stage1-migration.md`
+
+> 이 폴더는 **공개 저장소**(`funnano-kaist/funnano-site`)에 올라갈 예정이다. 비밀번호·키·개인 연락처 외 정보를 넣지 않는다.
+
+## 어디를 고치나
+
+| 바꿀 것 | 파일 | 비고 |
+|---|---|---|
+| 논문 추가·수정 | `data/publications/<연도>-<DOI 끝>.yaml` | 1편 = 1파일. 볼드·공동1저자 문구·`[Link]`는 자동 |
+| News | `content/news/<YYYY-MM>-<번호>-<요약>.md` | 같은 달 안의 순서는 `weight` (작을수록 위) |
+| 재학생·직원 | `data/members.yaml` | 사진은 `static/uploads/...` |
+| 졸업생 | `data/alumni.yaml` | |
+| 교수님 | `data/pi.yaml` | |
+| 볼드 별칭 | `data/bold_names.yaml` | 논문마다 영문 표기가 다를 때 (예: `YongJoo Kim`) |
+| Gallery | `content/gallery/<이름>.md` | `image`가 목록 썸네일 |
+| Research | `content/research/<분야>.md` | |
+| Home 소개·슬라이드 | `content/_index.md` | 최근 논문·뉴스 5개는 자동 |
+| 메뉴 | `hugo.toml`의 `[menus]` | |
+| 화면 틀 | `layouts/` | 평소엔 건드리지 않는다 |
+
+### 논문 파일 예
+
+```yaml
+title: High-Field-Gradient Nanoplasmonic Platform Enables Small-Molecule Dielectrophoresis and SERS Detection
+journal: Advanced Functional Materials
+date: '2026-11-25'
+authors: Minjoon Kim†, Sejoon Huh†, Minjae Ku, ..., Yeon Sik Jung*
+doi: 10.1002/adfm.79687
+image: /uploads/2026/11/afm_fig1.jpg
+image_width: 1640     # 선택. 그림 원본 폭(px) — 칸보다 크면 칸에 맞춰 줄어듦
+seq: 100000           # 같은 날짜끼리 순서 (클수록 위)
+# 선택 항목
+# citation: 2024, 11, 24, 2308075   ← 날짜 대신 권·호·쪽을 보여줄 때
+# bold_extra: [이름]                 ← 명단에 없지만 굵게
+# bold_skip: [이름]                  ← 명단과 같은 이름이지만 다른 사람
+# equal_note: "..."                  ← † 없이 공동기여 문구만 있을 때
+# note: "*Selected as a front cover"
+# draft: true                        ← 사이트에 안 나옴
+```
+
+- **굵게**: 교수님 + `members.yaml` + `alumni.yaml` + `bold_names.yaml`에 있는 이름이 자동으로 굵어진다.
+- **공동1저자**: 저자 이름 뒤에 `†`만 붙이면 "A and B contributed to this work equally."가 자동으로 붙는다.
+- **정렬**: 날짜 최신순, 같은 날짜면 `seq`가 큰 것이 위.
+
+## 내 PC에서 미리 보기
+
+Hugo extended(0.172 이상)가 필요하다. 설치: `winget install Hugo.Hugo.Extended`
+
+```powershell
+hugo server --port 1313
+```
+
+브라우저에서 `http://localhost:1313` → 파일을 저장하면 화면이 바로 바뀐다.
+빌드만 하려면 `hugo --gc` (결과는 `public/`, 저장소에 넣지 않음).
+
+## 옛 주소
+
+옛 WordPress 주소(`/index.php/members/`, `/index.php/2016/04/27/apr-2016/` 등)는 각 글의 `aliases`로 새 주소로 넘어간다.
+
+## 이전 스크립트 (`scripts/migrate/`)
+
+1단계(2026-12-21)에 한 번 쓴 도구. 다시 돌리면 `data/publications/`, `content/`, `static/uploads/`를 **지우고 새로 만든다** → 사이트에서 직접 고친 뒤에는 돌리지 않는다.
+
+| 파일 | 하는 일 |
+|---|---|
+| `fetch_wp.py` | 공개 페이지·REST·이미지를 `../02_data/wp-export-2026-12-21/`로 내려받기 (서버 변경 없음) |
+| `parse_pubs.py` | 논문 페이지 4개 → `parsed/pubs.json` |
+| `check_dois.py` | Crossref로 DOI 확인·보충 → `parsed/crossref_check.json` |
+| `migrate_content.py` | 데이터·글·이미지 변환 → `migration_report.json` |
+| `build_theme.py` | 옛 CSS·JS·머리말·꼬리말 → `static/`, `layouts/_partials/` |
+| `compare_pubs.py` | 옛 화면과 새 화면의 논문 수·순서·볼드·그림 대조 |
+
+```powershell
+python -I scripts/migrate/migrate_content.py ..\02_data\wp-export-2026-12-21 .
+python -I scripts/migrate/build_theme.py ..\02_data\wp-export-2026-12-21 .
+```
+
+## 라이선스 참고
+
+`static/css/site.css`, `static/js/neve-frontend.js`, `scroll-to-top.js`는 Neve 테마(GPL), `swiper-bundle.min.js`는 Swiper(MIT), 아이콘 글꼴은 Font Awesome 4(SIL OFL)에서 왔다.

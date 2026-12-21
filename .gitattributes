@@ -1,0 +1,9 @@
+# 줄바꿈을 LF로 통일 (Windows·GitHub·Pages CMS 어디서 고쳐도 같게)
+* text=auto eol=lf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.webp binary
+*.woff binary
+*.woff2 binary

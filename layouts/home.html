@@ -1,0 +1,23 @@
+{{ define "bodyclass" }}home page{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="/css/carousel.css"/>{{ end }}
+{{ define "main" }}
+<main class="neve-main" id="content"> <div class="container single-page-container"> <div class="row"> <div class="nv-single-page-wrap col"> <div class="nv-content-wrap entry-content">
+<div aria-hidden="true" class="wp-block-spacer" style="height:44px"></div>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex"> <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:100%"> <p class="has-text-align-center wp-block-paragraph"></p><div class="wpcp-carousel-wrapper wpcp-wrapper-66"> <div class="wpcp-carousel-content-wrapper"> <div class="wpcp-carousel-section sp-wpcp-66 nav-vertical-center wpcp-image-carousel wpcp-standard" dir="ltr" id="sp-wp-carousel-free-id-66"> <div class="swiper-wrapper">
+{{- range .Params.carousel }} <div class="swiper-slide"> <div class="wpcp-single-item"> <a class="wcp-light-box" href="{{ .image }}"> <figure> <img alt="{{ .alt }}" class="skip-lazy" src="{{ .image }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }}/> </figure> </a> </div> </div>{{ end }} </div> <div class="wpcp-swiper-dots swiper-pagination"></div><div class="wpcp-prev-button swiper-button-prev"><i class="fa fa-angle-left"></i></div><div class="wpcp-next-button swiper-button-next"><i class="fa fa-angle-right"></i></div></div> </div> </div><p></p> </div> </div>
+{{ .Content }}
+{{- $roster := partialCached "roster.html" "roster" }}
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex"> <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:10px"></div> <div class="wp-block-column is-vertically-aligned-top is-layout-flow wp-block-column-is-layout-flow"> <div class="wp-block-buttons is-layout-flex wp-container-core-buttons-is-layout-84532261 wp-block-buttons-is-layout-flex"> <div class="wp-block-button is-style-default"><a class="wp-block-button__link has-background has-normal-font-size has-custom-font-size wp-element-button" href="/publications/" style="background-color:#112132">Recent publications</a></div> </div> <div aria-hidden="true" class="wp-block-spacer" style="height:38px"></div>
+{{- range $p := first (.Params.recent_publications | default 5) (partial "pubs-sorted.html" dict) }}
+{{- $link := cond (isset $p "doi") (printf "https://doi.org/%s" ($p.doi | default "")) ($p.url | default "") }}
+<p class="has-small-font-size wp-block-paragraph">{{ $p.title | safeHTML }}, <em><strong>{{ $p.journal }}</strong></em>, <span class="pub-date">{{ with $p.citation }}{{ . }}{{ else }}{{ time.Format "02 January, 2006" $p.date }}{{ end }}</span>{{ with $link }} <a href="{{ . }}" rel="noopener" target="_blank">[Link]</a>{{ end }}</p>
+{{- end }}
+</div> <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:10px"></div> <div class="wp-block-column is-vertically-aligned-top is-layout-flow wp-block-column-is-layout-flow"> <div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex"> <div class="wp-block-button"><a class="wp-block-button__link has-background has-normal-font-size has-custom-font-size wp-element-button" href="/news/" style="background-color:#112132">recent news</a></div> </div> <div aria-hidden="true" class="wp-block-spacer" style="height:38px"></div>
+{{- range first (.Params.recent_news | default 5) (partial "news-sorted.html" .) }}
+{{ partial "news-item.html" (dict "page" . "class" "has-small-font-size wp-block-paragraph") }}
+{{- end }}
+</div> <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:10px"></div> </div>
+<div aria-hidden="true" class="wp-block-spacer" style="height:101px"></div>
+</div> </div> </div> </div> </main>
+{{ end }}
+{{ define "scripts" }}<script src="/js/swiper-bundle.min.js"></script><script src="/js/carousel.js"></script>{{ end }}

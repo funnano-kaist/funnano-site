@@ -1,0 +1,14 @@
+{{- /* 위쪽 메뉴. 기존 화면(Neve)과 같은 구조로 그린다. */ -}}
+{{- $page := .page -}}
+{{- $mobile := strings.Contains .class "menu-mobile" -}}{{/* 모바일 메뉴는 화살표가 별도 버튼 (옛 화면과 같음) */}}
+<ul class="{{ .class }}" id="{{ .id }}">
+{{- range $i, $m := site.Menus.main }}
+{{- $cur := $page.IsMenuCurrent "main" $m }}
+{{- $anc := $page.HasMenuCurrent "main" $m }}
+<li class="menu-item{{ if $m.HasChildren }} menu-item-has-children{{ end }}{{ if $cur }} current-menu-item{{ end }}{{ if $anc }} current-menu-ancestor current-menu-parent{{ end }}{{ if or $cur $anc }} nv-active{{ end }}"><div class="wrap"><a href="{{ $m.URL }}"{{ if $cur }} aria-current="page"{{ end }}>{{ if $m.HasChildren }}<span class="menu-item-title-wrap dd-title">{{ $m.Name }}</span>{{ else }}{{ $m.Name }}{{ end }}</a>
+{{- if $m.HasChildren }}{{ if $mobile }}<button tabindex="0" type="button" class="caret-wrap navbar-toggle {{ add $i 1 }} " style="margin-left:5px;" aria-label="Toggle {{ $m.Name }}">{{ partial "caret.html" . }}</button>{{ else }}<div role="button" aria-pressed="false" aria-label="Open Submenu" tabindex="0" class="caret-wrap caret {{ add $i 1 }}" style="margin-left:5px;">{{ partial "caret.html" . }}</div>{{ end }}{{ end }}</div>
+{{- if $m.HasChildren }} <ul class="sub-menu">
+{{- range $m.Children }}{{ $c := $page.IsMenuCurrent "main" . }} <li class="menu-item{{ if $c }} current-menu-item nv-active{{ end }}"><div class="wrap"><a href="{{ .URL }}"{{ if $c }} aria-current="page"{{ end }}>{{ .Name }}</a></div></li>{{ end }} </ul>
+{{- end }}</li>
+{{- end }}
+</ul>

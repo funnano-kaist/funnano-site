@@ -1,0 +1,9 @@
+{{ define "main" }}{{ partial "page-open.html" . }}
+{{- with .Params.spacer_top }}<div aria-hidden="true" class="wp-block-spacer" style="height:{{ . }}px"></div>{{ end }}
+{{- $roster := partialCached "roster.html" "roster" -}}
+{{- range $i, $p := partial "pubs-sorted.html" (dict "from" .Params.year_from "to" .Params.year_to) }}
+{{- if $i }}<hr class="wp-block-separator {{ $.Params.separator }}"/>{{ end }}
+{{ partial "pub-entry.html" (dict "p" $p "roster" $roster) }}
+{{- end }}
+<div aria-hidden="true" class="wp-block-spacer" style="height:120px"></div>
+{{ partial "page-close.html" . }}{{ end }}

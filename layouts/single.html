@@ -1,0 +1,6 @@
+{{ define "bodyclass" }}single single-post{{ end }}
+{{ define "main" }}
+<main class="neve-main" id="content"> <div class="container single-post-container"> <div class="row"> <article class="nv-single-post-wrap col post type-post status-publish format-standard has-post-thumbnail hentry category-{{ .Section }}"> <div class="entry-header"><div class="nv-title-meta-wrap"><h1 class="title entry-title">{{ .Title }}</h1><ul class="nv-meta-list"><li class="meta date posted-on"><time class="entry-date published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></li></ul></div></div><div class="nv-content-wrap entry-content">
+{{ .Content }}
+</div> </article> </div> </div> </main>
+{{ end }}

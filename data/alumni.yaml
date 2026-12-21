@@ -1,0 +1,216 @@
+groups:
+- title: Postdocs
+  space_before: 120
+  people:
+  - name: Jiwoo Ko
+    lines:
+    - Postdoc, 2024
+    - Postdoctoral researcher at Kentech
+  - name: Eugene Nammyoung Cho
+    lines:
+    - Postdoc, 2021
+    - Samsung Electronics Staff Engineer
+  - name: Yang Liu
+    lines:
+    - Postdoc, 2019
+    - Assistant Professor at Shanghai University of Engineering Science
+  - name: Yongjoo Kim
+    lines:
+    - Postdoc, 2016
+    - Assistant Professor at Korea University
+- title: PhD
+  space_before: 50
+  people:
+  - name: Jeehyun Hong
+    lines:
+    - PhD, 2026
+    - SK Hynix
+  - name: Minjoon Kim
+    lines:
+    - PhD, 2025
+    - 3M
+  - name: Minjae Ku
+    lines:
+    - PhD, 2025
+    - Postdoctoral researcher at UIUC
+  - name: Yemin Park
+    lines:
+    - PhD, 2025
+    - SK Hynix
+  - name: Hanhwi Jang
+    lines:
+    - PhD, 2025
+    - Postdoctoral researcher at UCLA (Miao group)
+  - name: Hongjoo Shin
+    lines:
+    - PhD, 2024
+    - LG Display
+  - name: Gyu Rac Lee
+    lines:
+    - PhD, 2024
+    - Assistant Professor at Hongik University
+  - name: Jaeho Yoon
+    lines:
+    - PhD, 2024
+    - Samsung Electronics
+  - name: Yujin Han
+    lines:
+    - PhD, 2024
+    - Samsung Electronics
+  - name: Geon Yeong Kim
+    lines:
+    - PhD, 2023
+    - Samsung Electronics
+  - name: Kyeong Min Song
+    lines:
+    - PhD, 2023
+    - LG Display
+  - name: Byung Jun Park
+    lines:
+    - PhD, 2023
+    - KEPCO
+  - name: Seunghee H. Cho
+    lines:
+    - PhD, 2023
+    - Postdoctoral researcher at Northwestern University (Rogers Group)
+  - name: Moohyun Kim
+    lines:
+    - PhD, 2022
+    - Samsung Electronics
+  - name: Hyung Joon Park
+    lines:
+    - PhD, 2022
+    - BASF
+  - name: Gun Ho Lee
+    lines:
+    - PhD, 2021
+    - Samsung Electronics
+  - name: Tae Won Nam
+    lines:
+    - PhD, 2021
+    - Assistant Professor at Pusan National University
+  - name: Seung Won Song
+    lines:
+    - PhD, 2021
+    - Samsung Electronics
+  - name: Hyunjin Cho
+    lines:
+    - PhD, 2021
+    - Senior Research Engineer at LG Display
+  - name: Hunhee Lim
+    lines:
+    - PhD, 2020
+    - LG Chem
+  - name: Kiung Jeon
+    lines:
+    - PhD, 2019
+    - LG Chem
+  - name: Jae Beom Jeon
+    lines:
+    - PhD, 2019
+    - LG Chem
+  - name: Hyeuk Jin Han
+    lines:
+    - PhD, 2019
+    - Assistant Professor, Dept. Environment and Energy Engineering, Sungshin Woman’s University
+  - name: Soonmin Yim
+    lines:
+    - PhD, 2018
+    - Senior Researcher at Korea Research Institute of Chemical Technology (KRICT)
+  - name: Jung Hye Lee
+    lines:
+    - PhD, 2018
+    - SK Hynix
+  - name: Kwang Min Baek
+    lines:
+    - PhD, 2018
+    - Samsung Electronics
+  - name: Jong Min Kim
+    lines:
+    - PhD, 2018
+    - Senior Researcher at Korea Institute of Science and Technology (KIST)
+  - name: Min-Jae Choi
+    lines:
+    - PhD, 2017
+    - Associate Professor at Sungkyunkwan University
+  - name: Yongwon Choi
+    lines:
+    - PhD, 2017
+    - LSM
+  - name: Yoon Hyung Hur
+    lines:
+    - PhD, 2017
+    - LG Chem
+  - name: Dong Min Sim
+    lines:
+    - PhD, 2017
+    - Samsung Electronics
+  - name: Jaesuk Choi
+    lines:
+    - PhD, 2016
+    - Samsung Electronics
+  - name: Jae Won Jeong
+    lines:
+    - PhD, 2015
+    - Senior Researcher at Korea Institute of Materials Science (KIMS)
+  - name: Jung-Keun Yoo
+    lines:
+    - PhD, 2015
+    - Senior Researcher at Korea Institute of Materials Science (KIMS)
+  - name: Woon Ik Park
+    lines:
+    - PhD, 2013
+    - Assistant Professor at Pukyoung National University
+- title: MS
+  space_before: 120
+  people:
+  - name: Gunwoo Jo
+    lines:
+    - MS, 2026
+    - PhD course at KAIST
+  - name: Seungkyun Lee
+    lines:
+    - MS, 2024
+    - PhD course at UIUC
+  - name: Korrag Pierre Yosia
+    lines:
+    - MS, 2024
+    - Samsung SDI
+  - name: Yeongin Cho
+    lines:
+    - MS, 2024
+    - SK Hynix
+  - name: Heejin Lim
+    lines:
+    - MS, 2023
+    - Samsung Electronics
+  - name: Youngseon Soon
+    lines:
+    - MS, 2023
+    - PhD course at KAIST
+  - name: Ye Ji Kim
+    lines:
+    - MS, 2021
+    - PhD course at MIT
+  - name: Da Jeong Bae
+    lines:
+    - MS, 2019
+    - SK Hynix
+  - name: Seung Hee Yu
+    lines:
+    - MS, 2017
+    - Samsung Electronics
+  - name: Se Ryeun, Yang
+    lines:
+    - MS, 2016
+    - Samsung Electronics
+  - name: Kyungho Kim
+    lines:
+    - MS, 2014
+    - PhD Candidate at Purdue University
+  - name: Ho Jun Lee
+    lines:
+    - MS
+  - name: Eunjeong Yang
+    lines:
+    - MS

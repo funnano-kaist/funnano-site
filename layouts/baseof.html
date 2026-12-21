@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, minimum-scale=1" name="viewport"/>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ site.Params.description }}"/>
+<link href="{{ .Permalink }}" rel="canonical"/>
+<link rel="stylesheet" href="/css/site.css"/>
+<link rel="stylesheet" href="/css/custom.css"/>
+{{- block "head" . }}{{ end }}
+</head>
+<body class="{{ block "bodyclass" . }}page{{ end }} nv-blog-grid nv-sidebar-full-width menu_sidebar_dropdown">
+<div class="wrapper">
+{{ partial "header.html" . }}
+{{ block "main" . }}{{ end }}
+{{ partial "footer.html" . }}
+</div>
+<script>var NeveProperties={"ajaxurl":"","nonce":"","isRTL":"","isCustomize":"","infScroll":"disabled","maxPages":"0","endpoint":"","query":"[]","lang":"en_US"};var neveScrollOffset={"offset":"0"};</script>
+<script src="/js/neve-frontend.js"></script>
+<script src="/js/scroll-to-top.js"></script>
+{{- block "scripts" . }}{{ end }}
+</body>
+</html>

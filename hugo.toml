@@ -1,0 +1,110 @@
+# FUNNANO Lab 홈페이지 (Hugo). 설명: README.md
+baseURL = "https://funnano.kaist.ac.kr/"
+locale = "en-US"
+title = "Funnano Lab."
+disableKinds = ["taxonomy", "term", "rss"]
+timeZone = "Asia/Seoul"
+canonifyURLs = true   # "/uploads/..." 같은 주소 앞에 사이트 주소를 붙인다 (시험 주소의 하위 경로 대응)
+disableHugoGeneratorInject = true   # 버전 표시를 내보내지 않는다 (보안 점검 대응)
+
+[markup.goldmark.renderer]
+  unsafe = true   # 옮겨 온 본문에 HTML이 들어 있다
+[markup.goldmark.extensions]
+  linkify = false # 메일 주소·주소 글자를 저절로 링크로 바꾸지 않는다 (기존 화면과 같게)
+
+[params]
+  description = "Funnano Lab., Dept. of Materials Science and Engineering, KAIST"
+
+# 메뉴 (위쪽 메뉴 순서 = weight)
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+[[menus.main]]
+  name = "Research"
+  identifier = "research"
+  pageRef = "/research"
+  weight = 2
+[[menus.main]]
+  name = "Nanotechnology"
+  parent = "research"
+  pageRef = "/research/nanotechnology"
+  weight = 1
+[[menus.main]]
+  name = "Device Application"
+  parent = "research"
+  pageRef = "/research/device-application"
+  weight = 2
+[[menus.main]]
+  name = "Energy Storage & Conversion"
+  parent = "research"
+  pageRef = "/research/energy-storage-conversion"
+  weight = 3
+[[menus.main]]
+  name = "Directed Self-Assembly"
+  parent = "research"
+  pageRef = "/research/directed-self-assembly"
+  weight = 4
+[[menus.main]]
+  name = "Quantum Dot Optoelectronics"
+  parent = "research"
+  pageRef = "/research/quantum-dot-optoelectronics"
+  weight = 5
+[[menus.main]]
+  name = "Surface-Enhanced Raman Spectroscopy"
+  parent = "research"
+  pageRef = "/research/surface-enhanced-raman-spectroscopy"
+  weight = 6
+[[menus.main]]
+  name = "People"
+  identifier = "people"
+  pageRef = "/principal-investigator"
+  weight = 3
+[[menus.main]]
+  name = "Principal Investigator"
+  parent = "people"
+  pageRef = "/principal-investigator"
+  weight = 1
+[[menus.main]]
+  name = "Members"
+  parent = "people"
+  pageRef = "/members"
+  weight = 2
+[[menus.main]]
+  name = "Alumni"
+  parent = "people"
+  pageRef = "/alumni"
+  weight = 3
+[[menus.main]]
+  name = "Publications"
+  identifier = "publications"
+  pageRef = "/publications"
+  weight = 4
+[[menus.main]]
+  name = "2020 –"
+  parent = "publications"
+  pageRef = "/publications"
+  weight = 1
+[[menus.main]]
+  name = "2010 – 2019"
+  parent = "publications"
+  pageRef = "/publications/2010-2019"
+  weight = 2
+[[menus.main]]
+  name = "2007 – 2009"
+  parent = "publications"
+  pageRef = "/publications/2007-2009"
+  weight = 3
+[[menus.main]]
+  name = "2002 – 2006"
+  parent = "publications"
+  pageRef = "/publications/2002-2006"
+  weight = 4
+[[menus.main]]
+  name = "News"
+  pageRef = "/news"
+  weight = 5
+[[menus.main]]
+  name = "Gallery"
+  pageRef = "/gallery"
+  weight = 6

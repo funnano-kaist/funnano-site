@@ -1,0 +1,30 @@
+{{- /* 논문 한 편. 규칙(D11): 명단에 있는 이름 굵게, † 공동1저자 → 아래 문구 자동, 저널 굵게, 날짜 연하게, [Link]=DOI */ -}}
+{{- $p := .p -}}{{- $roster := .roster -}}
+{{- $extra := $p.bold_extra | default slice -}}{{- $skip := $p.bold_skip | default slice -}}
+{{- $parts := split (replaceRE `(, and |, | and )` "\x1f$1\x1f" $p.authors) "\x1f" -}}
+{{- $seps := slice ", and " ", " " and " -}}
+{{- $html := "" -}}{{- $dag := slice -}}
+{{- range $parts -}}
+  {{- if in $seps . -}}{{- $html = printf "%s%s" $html . -}}
+  {{- else if . -}}
+    {{- $core := partial "name-core.html" . -}}
+    {{- if strings.Contains . "†" }}{{ $dag = $dag | append $core }}{{ end -}}
+    {{- if and (or (in $roster $core) (in $extra $core)) (not (in $skip $core)) -}}
+      {{- $html = printf "%s<strong>%s</strong>" $html (htmlEscape .) -}}
+    {{- else -}}{{- $html = printf "%s%s" $html (htmlEscape .) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $link := cond (isset $p "doi") (printf "https://doi.org/%s" ($p.doi | default "")) ($p.url | default "") -}}
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex"> <div class="wp-block-column is-vertically-aligned-center is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:{{ if $p.image }}66.66%{{ else }}100%{{ end }}">
+<p class="has-medium-font-size wp-block-paragraph">{{ $p.title | safeHTML }}</p>
+<p class="has-small-font-size wp-block-paragraph"><em><strong>{{ $p.journal }}</strong></em>, <span class="pub-date">{{ with $p.citation }}{{ . }}{{ else }}{{ time.Format "02 January, 2006" $p.date }}{{ end }}</span><br/>{{ $html | safeHTML }}{{ with $link }} <a href="{{ . }}" rel="noopener" target="_blank">[Link]</a>{{ end }}</p>
+{{- with $p.note }}{{ range split . "\n" }}
+<p class="has-small-font-size wp-block-paragraph"><strong>{{ . }}</strong></p>
+{{- end }}{{ end }}
+{{- with $p.equal_note }}
+<p class="wp-block-paragraph" style="font-size:11px">{{ . }}</p>
+{{- else }}{{ if ge (len $dag) 2 }}
+<p class="wp-block-paragraph" style="font-size:11px">{{ delimit $dag ", " " and " }} contributed to this work equally.</p>
+{{- end }}{{ end }}
+</div>
+{{- with $p.image }} <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.33%"> <div class="wp-block-image"><figure class="aligncenter size-full"><img alt="" src="{{ . }}"{{ with $p.image_width }} style="width:{{ . }}px;height:auto"{{ end }}/></figure></div> </div>{{ end }} </div>

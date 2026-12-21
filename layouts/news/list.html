@@ -1,0 +1,6 @@
+{{ define "main" }}{{ partial "page-open.html" . }}
+{{- range partial "news-sorted.html" . }}
+{{ partial "news-item.html" (dict "page" . "class" "wp-block-paragraph") }}
+{{- end }}
+<div aria-hidden="true" class="wp-block-spacer" style="height:120px"></div>
+{{ partial "page-close.html" . }}{{ end }}

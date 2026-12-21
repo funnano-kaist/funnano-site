@@ -1,0 +1,6 @@
+{{- /* 굵게 표시할 이름 목록: 교수님 + Members + Alumni + bold_names.yaml */ -}}
+{{- $r := slice hugo.Data.pi.name -}}
+{{- range hugo.Data.members.groups }}{{ range .people }}{{ $r = $r | append .name }}{{ end }}{{ end -}}
+{{- range hugo.Data.alumni.groups }}{{ range .people }}{{ $r = $r | append .name }}{{ end }}{{ end -}}
+{{- range hugo.Data.bold_names.names }}{{ $r = $r | append . }}{{ end -}}
+{{- return $r -}}
