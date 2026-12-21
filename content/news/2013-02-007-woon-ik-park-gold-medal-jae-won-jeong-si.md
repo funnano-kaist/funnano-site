@@ -1,4 +1,5 @@
 ---
+title: Woon Ik Park (Gold medal), Jae Won Jeong (Silver Medal), and Jaesuk…
 date: '2013-02-01'
 weight: 105
 ---

@@ -1,4 +1,5 @@
 ---
+title: Professor Yeon Sik Jung receives Young Scientist Award in the Sprin…
 date: '2014-04-01'
 weight: 91
 ---

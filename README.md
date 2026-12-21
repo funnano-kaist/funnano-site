@@ -13,13 +13,13 @@ WordPress 사이트(`funnano.kaist.ac.kr`)를 옮긴 것이다. 디자인은 옛
 
 | 바꿀 것 | 파일 | 비고 |
 |---|---|---|
-| 논문 추가·수정 | `data/publications/<연도>-<DOI 끝>.yaml` | 1편 = 1파일. 볼드·공동1저자 문구·`[Link]`는 자동 |
-| News | `content/news/<YYYY-MM>-<번호>-<요약>.md` | 같은 달 안의 순서는 `weight` (작을수록 위) |
+| 논문 추가·수정 | `data/publications/<연도>-<DOI 끝>.yaml` | 1편 = 1파일. 볼드·공동1저자 문구·`[Link]`는 자동. `draft: true`면 안 보임 |
+| News | `content/news/*.md` | `title`은 폼 목록용(사이트엔 안 보임). 같은 날짜끼리는 `weight`가 작을수록 위 |
 | 재학생·직원 | `data/members.yaml` | 사진은 `static/uploads/...` |
 | 졸업생 | `data/alumni.yaml` | |
 | 교수님 | `data/pi.yaml` | |
 | 볼드 별칭 | `data/bold_names.yaml` | 논문마다 영문 표기가 다를 때 (예: `YongJoo Kim`) |
-| Gallery | `content/gallery/<이름>.md` | `image`가 목록 썸네일 |
+| Gallery | `content/gallery/<이름>.md` | 새 글은 `photos`(사진 목록)에 올리면 됨. 목록 사진은 `image`, 없으면 첫 사진 |
 | Research | `content/research/<분야>.md` | |
 | Home 소개·슬라이드 | `content/_index.md` | 최근 논문·뉴스 5개는 자동 |
 | 메뉴 | `hugo.toml`의 `[menus]` | |
@@ -48,6 +48,21 @@ seq: 100000           # 같은 날짜끼리 순서 (클수록 위)
 - **굵게**: 교수님 + `members.yaml` + `alumni.yaml` + `bold_names.yaml`에 있는 이름이 자동으로 굵어진다.
 - **공동1저자**: 저자 이름 뒤에 `†`만 붙이면 "A and B contributed to this work equally."가 자동으로 붙는다.
 - **정렬**: 날짜 최신순, 같은 날짜면 `seq`가 큰 것이 위.
+
+## 입력 폼 (Pages CMS)
+
+브라우저에서 https://app.pagescms.org → GitHub로 로그인 → `funnano-kaist/funnano-site` 선택.
+왼쪽 메뉴: Publications · News · Gallery · People(Members, Alumni, PI, 볼드 별칭) · Home · Research. 폼 정의는 `.pages.yml`.
+저장하면 GitHub에 커밋되고 1–2분 뒤 사이트에 반영된다.
+
+## 자동으로 도는 것 (`.github/workflows/`)
+
+| 파일 | 언제 | 하는 일 |
+|---|---|---|
+| `build.yml` | main에 저장될 때마다 | `scripts/check_site.py` 검사 → 통과하면 Hugo 빌드 → GitHub Pages 공개. 검사에 걸리면 배포하지 않고 이전 사이트가 그대로 남는다 (Actions 탭에 고칠 것 목록) |
+| `fetch.yml` | 매주 월요일 09:00 (Actions 탭에서 수동 실행도 가능) | `scripts/fetch_publications.py` — OpenAlex(교수님 저자 ID)로 새 논문을 찾아 **비공개 초안**으로 추가하고 "새 논문 N편 확인 필요" 이슈를 연다. 마지막 확인일은 `data/fetch_state.yaml` |
+
+새 논문 처리: 이슈 알림 → 1저자에게 공동1저자·대표 그림 받기(D11) → Pages CMS에서 † 추가·그림 올리기 → "비공개 (초안)" 끄고 저장.
 
 ## 내 PC에서 미리 보기
 

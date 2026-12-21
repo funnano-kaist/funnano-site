@@ -1,4 +1,5 @@
 ---
+title: Tae Won Nam’s work on QLED beyond eye-limiting resolution is report…
 date: '2020-07-01'
 weight: 43
 ---

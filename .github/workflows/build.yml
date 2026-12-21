@@ -1,4 +1,5 @@
 # 사이트 빌드·배포 — main에 저장(커밋)될 때마다 자동 실행. Actions 탭에서 수동 실행도 가능.
+# 검사(scripts/check_site.py)에서 문제가 나오면 배포하지 않는다 → 사이트는 이전 상태 그대로. 실패하면 GitHub가 메일로 알린다.
 # 주소는 GitHub Pages 설정에서 자동으로 정해진다 (지금: funnano-kaist.github.io/funnano-site, 전환 후: funnano.kaist.ac.kr).
 name: 사이트 빌드·배포
 
@@ -36,6 +37,16 @@ jobs:
 
       - name: 저장소 내려받기
         uses: actions/checkout@v7
+
+      - name: Python 준비
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 저장 내용 검사 (YAML 문법·필수 항목·없는 이미지)
+        run: |
+          pip install --quiet pyyaml
+          python scripts/check_site.py
 
       - name: Pages 주소 확인
         id: pages

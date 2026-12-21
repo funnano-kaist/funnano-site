@@ -1,4 +1,5 @@
 ---
+title: Subin Choi receives Best Oral Presentation Award in The Polymer Soc…
 date: '2026-04-01'
 weight: 2
 ---

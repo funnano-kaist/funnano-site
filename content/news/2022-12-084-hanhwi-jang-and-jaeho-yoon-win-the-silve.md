@@ -1,4 +1,5 @@
 ---
+title: Hanhwi Jang and Jaeho Yoon win the Silver and Bronze prize, respect…
 date: '2022-12-01'
 weight: 28
 ---

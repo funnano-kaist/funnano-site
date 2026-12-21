@@ -1,4 +1,5 @@
 ---
+title: Ye Ji Kim’s work on highly efficient eletrocatalyts for oxygen evol…
 date: '2020-10-01'
 weight: 40
 ---

@@ -1,4 +1,5 @@
 ---
+title: Hanhwi Jang wins the Gold prize for the Outstanding Research Award…
 date: '2024-01-01'
 weight: 23
 ---

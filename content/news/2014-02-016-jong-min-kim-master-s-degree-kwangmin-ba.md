@@ -1,4 +1,5 @@
 ---
+title: Jong Min Kim (master’s degree), Kwangmin Baek (master’s degree) and…
 date: '2014-02-01'
 weight: 96
 ---

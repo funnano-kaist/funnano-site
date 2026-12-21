@@ -1,4 +1,5 @@
 ---
+title: Soonmin Yim’s work on nanopattern-supported molybdenum disulfide is…
 date: '2018-04-01'
 weight: 62
 ---

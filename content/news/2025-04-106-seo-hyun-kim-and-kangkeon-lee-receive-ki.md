@@ -1,4 +1,5 @@
 ---
+title: Seo Hyun Kim and Kangkeon Lee receive KIM Student of the Year and B…
 date: '2025-04-01'
 weight: 6
 ---

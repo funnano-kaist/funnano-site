@@ -1,0 +1,55 @@
+# 주간 논문 수집 (A06) — 매주 월요일 09:00(한국 시간) 자동 실행. Actions 탭 → "주간 논문 수집" → Run workflow로 바로 실행도 가능.
+# 새 논문은 비공개 초안(draft: true)으로 들어오고, "새 논문 N편 확인 필요" 이슈가 열린다 (결정 D10: 담당자 확인 뒤 공개).
+name: 주간 논문 수집
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fetch-publications
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 내려받기
+        uses: actions/checkout@v7
+
+      - name: Python 준비
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 도구 설치
+        run: pip install pyyaml
+
+      - name: 논문 확인
+        id: fetch
+        env:
+          FETCH_SUMMARY: ${{ runner.temp }}/summary.md
+        run: python scripts/fetch_publications.py
+
+      - name: 결과 저장 (초안·마지막 확인일)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "바뀐 것 없음"
+          else
+            git commit -m "논문 수집: 새 논문 ${{ steps.fetch.outputs.new_count }}편 (비공개 초안)"
+            git push
+          fi
+
+      - name: 확인 요청 이슈 열기
+        if: steps.fetch.outputs.new_count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "새 논문 ${{ steps.fetch.outputs.new_count }}편 확인 필요" --body-file "${{ runner.temp }}/summary.md"

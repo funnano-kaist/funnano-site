@@ -110,6 +110,14 @@ def dump_yaml(path, data):
         yaml.safe_dump(data, f, allow_unicode=True, sort_keys=False, width=1000)
 
 
+def news_title(body):
+    """CMS 목록에서 알아보기 위한 제목 (사이트 화면에는 안 나옴)."""
+    t = re.sub(r"<[^>]+>", "", body)
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    t = " ".join(re.sub(r"[*_`]", "", t).split())
+    return t if len(t) <= 70 else t[:67].rstrip() + "…"
+
+
 def write_md(path, front, body=""):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -239,7 +247,7 @@ def parse_news(site):
         key = f"{year}-{month:02d}"
         slug = re.sub(r"[^a-z0-9]+", "-", re.sub(r"[*\[\]()]", "", m.group(3).lower()))[:40].strip("-")
         path = os.path.join(site, "content", "news", f"{key}-{len(paras) - idx:03d}-{slug}.md")
-        write_md(path, {"date": f"{key}-01", "weight": idx + 1}, text)
+        write_md(path, {"title": news_title(text), "date": f"{key}-01", "weight": idx + 1}, text)
         count += 1
     return count
 

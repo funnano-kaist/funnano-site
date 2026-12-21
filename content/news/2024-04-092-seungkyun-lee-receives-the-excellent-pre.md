@@ -1,4 +1,5 @@
 ---
+title: Seungkyun Lee receives the Excellent Presentation Award in the 2024…
 date: '2024-04-01'
 weight: 20
 ---

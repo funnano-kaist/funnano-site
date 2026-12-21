@@ -1,4 +1,5 @@
 ---
+title: Seongsu Choi receives the Best Oral Presentation in Young Scientist…
 date: '2026-09-01'
 weight: 1
 ---

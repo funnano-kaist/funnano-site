@@ -1,4 +1,5 @@
 ---
+title: Funnano’s work on high-resolution nanotransfer-printing is reported…
 date: '2019-12-01'
 weight: 45
 ---
