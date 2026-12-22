@@ -1,6 +1,7 @@
 """저장할 때마다 도는 검사 (A12). 문제가 있으면 목록을 보여 주고 실패(exit 1) → 배포가 멈춘다.
 
-검사: YAML 문법 · 논문 필수 항목·날짜 형식·DOI 중복 · 없는 이미지 · 글 머리말(front matter) 형식.
+검사: YAML 문법 · 논문 필수 항목·날짜 형식·DOI 중복 · 없는 이미지 · 글 머리말(front matter) 형식
+      · 사진 파일 이름 규칙 (README "사진 파일 이름" — 어긋나면 경고만).
 실행: python scripts/check_site.py   (저장소 맨 위 폴더에서)
 """
 import datetime
@@ -134,10 +135,22 @@ for path in sorted(glob.glob(os.path.join(ROOT, "content", "**", "*.md"), recurs
         if not body.strip():
             errors.append(f"{rel(path)}: News 내용이 비어 있음")
     check_image(path, fm.get("image"), "목록 사진")
+    for url in fm.get("photos", []) or []:
+        check_image(path, url, "사진")
     for c in fm.get("carousel", []) or []:
         check_image(path, c.get("image"), "슬라이드 사진")
     for url in re.findall(r"""(?:src|href)=["'](/uploads/[^"']+)""", body) + re.findall(r"\]\((/uploads/[^)\s]+)", body):
         check_image(path, url)
+
+# ---------- 사진 파일 이름 규칙 (경고만) ----------
+UPLOADS = os.path.join(ROOT, "static", "uploads")
+NAME_RULE = re.compile(r"(people|publications|gallery|research|slides|site)/[A-Za-z0-9._-]+")
+for dp, _, fn in os.walk(UPLOADS):
+    for f in fn:
+        r = os.path.relpath(os.path.join(dp, f), UPLOADS).replace("\\", "/")
+        if not NAME_RULE.fullmatch(r):
+            warnings.append(f"static/uploads/{r}: 사진 이름이 규칙과 다름 — 폴더(people·publications·gallery·research·slides) 안에, "
+                            "영문·숫자·`-`·`_`만 (예: people/Sihyun_Joo.jpg). README \"사진 파일 이름\" 참고")
 
 # ---------- 결과 ----------
 summary = os.environ.get("GITHUB_STEP_SUMMARY")

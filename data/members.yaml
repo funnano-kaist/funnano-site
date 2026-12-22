@@ -12,7 +12,7 @@ groups:
       role: PhD, Chemistry, KAIST
     - period: 2015 – 2020
       role: BS, Chemistry, Yonsei University
-    photo: /uploads/2026/09/한규호박사님.png
+    photo: /uploads/people/Gyuho_Han.png
     photo_height: 215
 - title: Graduate Students
   people:
@@ -25,7 +25,7 @@ groups:
       role: MS, Materials Science and Engineering, KAIST
     - period: 2017 – 2021
       role: BS, Materials Science and Engineering, Chungnam National University
-    photo: /uploads/2026/11/안주영.jpg
+    photo: /uploads/people/Juyoung_An.jpg
   - name: Seokjun Cha
     email: imcha[at]kaist.ac.kr
     history:
@@ -35,7 +35,7 @@ groups:
       role: MS, Polymer Science and Engineering, Chonnam National University
     - period: 2016 – 2021
       role: BS, Polymer Science and Engineering, Chonnam National University
-    photo: /uploads/2023/03/차석준-1.jpg
+    photo: /uploads/people/Seokjun_Cha.jpg
   - name: Gwangsik Mun
     email: mungs[at]kaist.ac.kr
     history:
@@ -43,7 +43,7 @@ groups:
       role: Integrated MS and PhD candidate, Materials Science and Engineering, KAIST
     - period: 2016 – 2021
       role: BS, Materials Science and Engineering, Korea University
-    photo: /uploads/2022/03/문광식_사진.jpg
+    photo: /uploads/people/Gwangsik_Mun.jpg
     photo_height: 215
   - name: Young Woo Han
     email: hanyw1218[at]kaist.ac.kr
@@ -54,7 +54,7 @@ groups:
       role: MS, Biomaterials Engineering, Seoul National University
     - period: 2017 – 2021
       role: BS, Biomaterials Engineering, Seoul National University
-    photo: /uploads/2026/04/한영우.jpg
+    photo: /uploads/people/Young_Woo_Han.jpg
     photo_height: 215
   - name: Yifan Gao
     email: yifangao[at]kaist.ac.kr
@@ -65,7 +65,7 @@ groups:
       role: MS, Materials Science and Engineering, Harbin Institute of Technology, Shenzhen
     - period: 2016 – 2020
       role: BS, Materials Science and Engineering, Harbin Institute of Technology, Weihai
-    photo: /uploads/2023/08/I0379108562535941950_2寸2-5.jpg
+    photo: /uploads/people/Yifan_Gao.jpg
     photo_height: 215
   - name: Seongsu Choi
     email: css0107[at]kaist.ac.kr
@@ -76,7 +76,7 @@ groups:
       role: MS, Materials Science and Engineering, KAIST
     - period: 2017 – 2021
       role: BS, Materials Science and Engineering, KAIST
-    photo: /uploads/2022/09/졸사.jpg
+    photo: /uploads/people/Seongsu_Choi.jpg
     photo_height: 215
   - name: Jiwoo Lim
     email: jyu0227[at]kaist.ac.kr
@@ -87,7 +87,7 @@ groups:
       role: MS, Materials Science and Engineering, KAIST
     - period: 2018 – 2022
       role: BS, Materials Science and Engineering, GIST
-    photo: /uploads/2024/09/KakaoTalk_20240903_202400891.jpg
+    photo: /uploads/people/Jiwoo_Lim.jpg
     photo_height: 215
   - name: Siyeon Kim
     email: siyeonkim[at]kaist.ac.kr
@@ -98,7 +98,7 @@ groups:
       role: MS, Materials Science and Engineering, KAIST
     - period: 2018 – 2023
       role: BS, Materials Science and Engineering, UNIST
-    photo: /uploads/2026/04/김시연1.jpg
+    photo: /uploads/people/Siyeon_Kim.jpg
     photo_height: 215
   - name: Subin Choi
     email: subin.o_o[at]kaist.ac.kr
@@ -109,7 +109,7 @@ groups:
       role: MS, Polymer Science and Engineering, Pusan National University
     - period: 2019 – 2023
       role: BS, Polymer Science and Engineering, Pusan National University
-    photo: /uploads/2026/08/ㅊㅅㅂ.jpg
+    photo: /uploads/people/Subin_Choi.jpg
     photo_height: 215
   - name: Seo Hyun Kim
     email: seohyun[at]kaist.ac.kr
@@ -120,7 +120,7 @@ groups:
       role: MS, Environment & Energy Engineering, Sungshin Women’s University
     - period: 2019 – 2023
       role: BS, Environment & Energy Engineering, Sungshin Women’s University
-    photo: /uploads/2025/03/그림1-3.jpg
+    photo: /uploads/people/Seo_Hyun_Kim.jpg
     photo_height: 215
   - name: Kangkeon Lee
     email: lkk710[at]kaist.ac.kr
@@ -131,7 +131,7 @@ groups:
       role: MS, Materials Science and Engineering, KAIST
     - period: 2018 – 2024
       role: BS, Materials Science and Engineering, Hanyang University
-    photo: /uploads/2024/02/KakaoTalk_20240227_113824281.png
+    photo: /uploads/people/Kangkeon_Lee.png
     photo_height: 215
   - name: Doohyoung Lee
     email: dhlee0422[at]kaist.ac.kr
@@ -142,7 +142,7 @@ groups:
       role: MS Candidate, Materials Science and Engineering, KAIST
     - period: 2018 – 2024
       role: BS, Materials Science and Engineering, Yonsei university
-    photo: /uploads/2024/02/이두형.jpg
+    photo: /uploads/people/Doohyoung_Lee.jpg
     photo_height: 215
   - name: Baekjin Kim
     email: whitejin1042[at]kaist.ac.kr
@@ -151,7 +151,7 @@ groups:
       role: MS Candidate, Materials Science and Engineering, KAIST
     - period: 2018 – 2025
       role: BS, Materials Science and Engineering, KAIST
-    photo: /uploads/2025/03/김백진.png
+    photo: /uploads/people/Baekjin_Kim.png
     photo_height: 215
   - name: Sihyun Joo
     email: shjoo[at]kaist.ac.kr
@@ -160,7 +160,7 @@ groups:
       role: MS Candidate, Materials Science and Engineering, KAIST
     - period: 2019 – 2025
       role: BS, Materials Science and Engineering, Hanyang University
-    photo: /uploads/2025/03/주시현.jpg
+    photo: /uploads/people/Sihyun_Joo.jpg
     photo_height: 215
   - name: Taewoon Kim
     email: ktw0422[at]kaist.ac.kr
@@ -169,7 +169,7 @@ groups:
       role: MS Candidate, Graduate School of Semiconductor Technology, KAIST
     - period: 2019 – 2025
       role: BS, Department of Chemistry, Hanyang University
-    photo: /uploads/2025/03/김태운.jpg
+    photo: /uploads/people/Taewoon_Kim.jpg
     photo_height: 215
   - name: Seoyeon Jeong
     email: seoyeon[at]kaist.ac.kr
@@ -178,7 +178,7 @@ groups:
       role: MS Candidate, Graduate School of Semiconductor Technology, KAIST
     - period: 2020 – 2025
       role: BS, Department of Chemistry, Hanyang University
-    photo: /uploads/2026/04/정서연1.jpg
+    photo: /uploads/people/Seoyeon_Jeong.jpg
     photo_height: 215
   - name: Haeun Hong
     email: honghaeun28[at]kaist.ac.kr
@@ -187,7 +187,7 @@ groups:
       role: MS Candidate, Material Science and Engineering, KAIST
     - period: 2015 – 2019
       role: BS, Materials Science and Engineering, Korea University
-    photo: /uploads/2025/09/haeunhong-1.jpeg
+    photo: /uploads/people/Haeun_Hong.jpg
     photo_height: 215
   - name: Dongjin Oh
     email: dongjin.oh[at]kaist.ac.kr
@@ -196,11 +196,11 @@ groups:
       role: MS Candidate, Material Science and Engineering, KAIST
     - period: 2017 – 2023
       role: BS, Chemical Engineering, Sungkyunkwan University
-    photo: /uploads/2026/03/오동진_김은별사진관.jpg
+    photo: /uploads/people/Dongjin_Oh.jpg
     photo_height: 215
 - title: Staff
   people:
   - name: 주혜원
     email: posjoo[at]kaist.ac.kr
-    photo: /uploads/2022/04/1641452224759.jpg
+    photo: /uploads/people/Hyewon_Joo.jpg
     photo_height: 215

@@ -58,7 +58,9 @@ content:
       - name: image
         label: 대표 그림 (Fig. 1 또는 TOC)
         type: image
-        description: "1저자에게 원본을 받아 올린다 (D11). 없으면 글만 전체 폭으로 나온다."
+        description: "1저자에게 원본을 받아 올린다 (D11). 없으면 글만 전체 폭으로 나온다. 올리기 전에 PC에서 파일 이름을 **이 논문 파일 이름과 같게** 바꾼다 (예 `2026-adfm-79687.jpg`)."
+        options:
+          path: static/uploads/publications
       - name: image_width
         label: 그림 원본 폭 (px, 선택)
         type: number
@@ -141,11 +143,15 @@ content:
         label: 사진
         type: image
         list: true
-        description: "여러 장 올릴 수 있다. 첫 장이 목록 사진이 된다."
+        description: "여러 장 올릴 수 있다. 첫 장이 목록 사진이 된다. 올리기 전에 파일 이름을 **`날짜_행사-번호`**로 바꾼다 (예 `2026-09-16_homecoming-event-with-alumni-01.jpg`)."
+        options:
+          path: static/uploads/gallery
       - name: image
         label: 목록 사진 (선택)
         type: image
-        description: "비우면 첫 사진을 쓴다."
+        description: "비우면 첫 사진을 쓴다. 목록에만 쓰는 사진이면 파일 이름을 **`날짜_행사-thumb`**로 (예 `2026-09-16_homecoming-event-with-alumni-thumb.jpg`)."
+        options:
+          path: static/uploads/gallery
       - name: excerpt
         label: 목록 문구 (선택)
         type: string
@@ -197,6 +203,9 @@ content:
                   - name: photo
                     label: 사진
                     type: image
+                    description: "올리기 전에 파일 이름을 **영문 이름, 띄어쓰기는 `_`**로 바꾼다 (예 `Sihyun_Joo.jpg`)."
+                    options:
+                      path: static/uploads/people
                   - name: photo_height
                     label: 사진 높이 px (선택, 기본 224)
                     type: number
@@ -260,6 +269,9 @@ content:
           - name: photo
             label: 사진
             type: image
+            description: "올리기 전에 파일 이름을 **영문 이름, 띄어쓰기는 `_`**로 바꾼다 (예 `Sihyun_Joo.jpg`)."
+            options:
+              path: static/uploads/people
           - name: positions
             label: 직위 (줄마다 하나, **굵게** 가능)
             type: text
@@ -316,6 +328,9 @@ content:
           - name: image
             label: 사진
             type: image
+            description: "올리기 전에 파일 이름을 **`순서_설명`**으로 바꾼다 (예 `07_new-topic.jpg`)."
+            options:
+              path: static/uploads/slides
           - name: alt
             label: 설명
             type: string
@@ -354,6 +369,9 @@ content:
       - name: image
         label: 목록 사진
         type: image
+        description: "올리기 전에 파일 이름을 **`페이지이름-번호`**로 바꾼다 (예 `nanotechnology-02.jpg`)."
+        options:
+          path: static/uploads/research
       - name: body
         label: 본문 (HTML)
         type: code

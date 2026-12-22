@@ -36,7 +36,7 @@ FIRST_RUN_DAYS = 180
 KEEP_TYPES = {"article", "review", "letter", "book-chapter"}
 PREPRINT_PREFIXES = ("10.21203/", "10.2139/", "10.26434/", "10.48550/", "10.1101/", "10.22541/", "10.20944/", "10.31219/")
 SKIP_TITLE = re.compile(r"^\s*(correction|corrigendum|erratum|retraction|author correction|publisher correction|expression of concern)\b", re.I)
-TODO = ["공동1저자(†) 확인 — 1저자에게 묻기", "대표 그림(Fig. 1 또는 TOC) 받아서 올리기", "교신저자(*) 한 번 확인"]
+TODO = ["공동1저자(†) 확인 — 1저자에게 묻기", "대표 그림(Fig. 1 또는 TOC) 받아서 올리기 — 파일 이름은 이 논문 파일 이름과 같게", "교신저자(*) 한 번 확인"]
 DRY = "--dry-run" in sys.argv
 
 
@@ -179,7 +179,8 @@ def main():
         lines.append(f"- [ ] **{rec['title']}** — *{rec['journal']}*, {rec['date']} · https://doi.org/{rec['doi']} · `data/publications/{os.path.basename(path)}`")
     lines += ["", "### 할 일 (편마다)",
               "1. 1저자에게 공동1저자 여부와 대표 그림 원본을 받는다 (D11).",
-              "2. Pages CMS → Publications에서 해당 논문을 열어 저자 이름 뒤에 † 추가, 그림 올리기, 교신저자 * 확인.",
+              "2. Pages CMS → Publications에서 해당 논문을 열어 저자 이름 뒤에 † 추가, 그림 올리기, 교신저자 * 확인. "
+              "그림 파일 이름은 올리기 전에 논문 파일 이름과 같게 바꾼다 (예 `data/publications/2026-adfm-79687.yaml` → `2026-adfm-79687.jpg`).",
               "3. **비공개 (초안)** 를 끄고 확인할 일을 지운 뒤 저장 → 1–2분 뒤 Publications와 Home에 나온다.",
               "", "다 끝나면 이 이슈를 닫는다."]
     summary = "\n".join(lines)

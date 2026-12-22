@@ -1,27 +1,27 @@
 ---
 title: Funnano Lab.
 carousel:
-- image: /uploads/2020/03/NT-1.jpg
+- image: /uploads/slides/01_nt.jpg
   alt: NT
   width: 1024
   height: 576
-- image: /uploads/2020/03/DA-1.jpg
+- image: /uploads/slides/02_da.jpg
   alt: DA
   width: 1024
   height: 576
-- image: /uploads/2020/03/ESC-1.jpg
+- image: /uploads/slides/03_esc.jpg
   alt: ESC
   width: 1024
   height: 576
-- image: /uploads/2020/03/DSA-1.jpg
+- image: /uploads/slides/04_dsa.jpg
   alt: DSA
   width: 1024
   height: 576
-- image: /uploads/2020/03/QD-1.jpg
+- image: /uploads/slides/05_qd.jpg
   alt: QD
   width: 1024
   height: 576
-- image: /uploads/2020/03/SERS-1.jpg
+- image: /uploads/slides/06_sers.jpg
   alt: SERS
   width: 1024
   height: 576

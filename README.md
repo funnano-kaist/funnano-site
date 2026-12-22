@@ -15,7 +15,7 @@ WordPress 사이트(`funnano.kaist.ac.kr`)를 옮긴 것이다. 디자인은 옛
 |---|---|---|
 | 논문 추가·수정 | `data/publications/<연도>-<DOI 끝>.yaml` | 1편 = 1파일. 볼드·공동1저자 문구·`[Link]`는 자동. `draft: true`면 안 보임 |
 | News | `content/news/*.md` | `title`은 폼 목록용(사이트엔 안 보임). 같은 날짜끼리는 `weight`가 작을수록 위 |
-| 재학생·직원 | `data/members.yaml` | 사진은 `static/uploads/...` |
+| 재학생·직원 | `data/members.yaml` | 사진은 `static/uploads/people/` |
 | 졸업생 | `data/alumni.yaml` | |
 | 교수님 | `data/pi.yaml` | |
 | 볼드 별칭 | `data/bold_names.yaml` | 논문마다 영문 표기가 다를 때 (예: `YongJoo Kim`) |
@@ -33,7 +33,7 @@ journal: Advanced Functional Materials
 date: '2026-11-25'
 authors: Minjoon Kim†, Sejoon Huh†, Minjae Ku, ..., Yeon Sik Jung*
 doi: 10.1002/adfm.79687
-image: /uploads/2026/11/afm_fig1.jpg
+image: /uploads/publications/2026-adfm-79687.jpg   # 파일 이름 = 이 yaml 이름
 image_width: 1640     # 선택. 그림 원본 폭(px) — 칸보다 크면 칸에 맞춰 줄어듦
 seq: 100000           # 같은 날짜끼리 순서 (클수록 위)
 # 선택 항목
@@ -79,9 +79,24 @@ hugo server --port 1313
 
 옛 WordPress 주소(`/index.php/members/`, `/index.php/2016/04/27/apr-2016/` 등)는 각 글의 `aliases`로 새 주소로 넘어간다.
 
+## 사진 파일 이름
+
+사진은 모두 `static/uploads/<용도 폴더>/`에 둔다. 이름은 영문·숫자·`-`·`_`만 쓴다 (한글·띄어쓰기·카톡 번호 금지). **올리기 전에 PC에서 이름을 바꾼다** — Pages CMS는 올린 이름을 그대로 쓴다. 규칙과 다르면 저장 시 검사가 경고를 낸다 (배포는 됨).
+
+| 폴더 | 용도 | 이름 | 예 |
+|---|---|---|---|
+| `people/` | Members·PI 증명사진 | 명단의 영문 이름, 띄어쓰기는 `_` | `Sihyun_Joo.jpg` |
+| `publications/` | 논문 대표 그림 | 논문 데이터 파일과 같은 이름 | `2026-adfm-79687.jpg` |
+| `gallery/` | Gallery 사진 | `날짜_행사-번호` (목록에만 쓰는 사진은 `-thumb`) | `2026-09-16_homecoming-event-with-alumni-01.jpg` |
+| `research/` | Research 그림 | `페이지이름-번호` (목록 사진은 `-thumb`) | `nanotechnology-01.jpg` |
+| `slides/` | Home 슬라이드 | `순서_설명` | `01_nt.jpg` |
+| `site/` | 로고 등 사이트 공통 | 내용 그대로 | `funnano-logo.png` |
+
+사람이 바뀌어 사진을 교체할 때는 같은 이름으로 덮어쓰면 데이터는 고칠 필요가 없다. 확장자는 소문자 (`.jpeg` 대신 `.jpg`).
+
 ## 이전 스크립트 (`scripts/migrate/`)
 
-1단계(2026-12-21)에 한 번 쓴 도구. 다시 돌리면 `data/publications/`, `content/`, `static/uploads/`를 **지우고 새로 만든다** → 사이트에서 직접 고친 뒤에는 돌리지 않는다.
+1단계(2026-12-21)에 한 번 쓴 도구. 다시 돌리면 `data/publications/`, `content/`, `static/uploads/`를 **지우고 새로 만든다** (사진도 옛 이름으로 돌아감) → 사이트에서 직접 고친 뒤에는 돌리지 않는다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -91,6 +106,7 @@ hugo server --port 1313
 | `migrate_content.py` | 데이터·글·이미지 변환 → `migration_report.json` |
 | `build_theme.py` | 옛 CSS·JS·머리말·꼬리말 → `static/`, `layouts/_partials/` |
 | `compare_pubs.py` | 옛 화면과 새 화면의 논문 수·순서·볼드·그림 대조 |
+| `rename_images.py` | (2026-12-22) 사진 270장을 위 "사진 파일 이름" 규칙으로 바꾸고 경로 수정. 대응표 `image_renames.csv` (옛 이름 → 새 이름) |
 
 ```powershell
 python -I scripts/migrate/migrate_content.py ..\02_data\wp-export-2026-12-21 .

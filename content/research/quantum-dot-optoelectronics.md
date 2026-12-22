@@ -1,14 +1,14 @@
 ---
 title: Quantum Dot Optoelectronics
 date: '2010-01-02'
-image: /uploads/2020/03/QD-tb-1.jpg
+image: /uploads/research/quantum-dot-optoelectronics-thumb.jpg
 excerpt: Colloidal quantum dots are of great interest in application of optoelectronic devices, due to their cost-effectiveness and solution-based processability. Also,...
 aliases:
 - /index.php/2010/01/02/quantum-dot-optoelectronics/
 ---
 <p class="has-small-font-size wp-block-paragraph">Colloidal quantum dots are of great interest in application of optoelectronic devices, due to their cost-effectiveness and solution-based processability. Also, size-tunability provides a great advantage for optoelectronic device applications in that the optical properties can be easily engineered. Primarily, lead(II)-sulfide colloidal quantum dots are promising materials for photovoltaic devices due to their strong quantum confinement and high dielectric constant. </p>
 <div aria-hidden="true" class="wp-block-spacer" style="height:34px"></div>
-<figure class="wp-block-gallery columns-3 is-cropped is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img alt="" height="614" src="/uploads/2020/03/QD-1-1.jpg" width="932"/><figcaption class="blocks-gallery-item__caption">Interface dipole engineering for QD photovoltaics</figcaption></figure></li><li class="blocks-gallery-item"><figure><img alt="" height="401" src="/uploads/2020/03/QD-2-1.jpg" width="500"/><figcaption class="blocks-gallery-item__caption">BCP-QD composites for enhanced light emission</figcaption></figure></li><li class="blocks-gallery-item"><figure><img alt="" height="913" src="/uploads/2020/03/QD-3-1.jpg" width="946"/><figcaption class="blocks-gallery-item__caption">Spray coating of QDs</figcaption></figure></li></ul></figure>
+<figure class="wp-block-gallery columns-3 is-cropped is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img alt="" height="614" src="/uploads/research/quantum-dot-optoelectronics-01.jpg" width="932"/><figcaption class="blocks-gallery-item__caption">Interface dipole engineering for QD photovoltaics</figcaption></figure></li><li class="blocks-gallery-item"><figure><img alt="" height="401" src="/uploads/research/quantum-dot-optoelectronics-02.jpg" width="500"/><figcaption class="blocks-gallery-item__caption">BCP-QD composites for enhanced light emission</figcaption></figure></li><li class="blocks-gallery-item"><figure><img alt="" height="913" src="/uploads/research/quantum-dot-optoelectronics-03.jpg" width="946"/><figcaption class="blocks-gallery-item__caption">Spray coating of QDs</figcaption></figure></li></ul></figure>
 <div aria-hidden="true" class="wp-block-spacer" style="height:34px"></div>
 <p class="wp-block-paragraph"><strong>Further reading</strong></p>
 <p class="has-small-font-size wp-block-paragraph"><strong>“Suppressing
