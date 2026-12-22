@@ -35,6 +35,7 @@ LOOKBACK_DAYS = 60
 FIRST_RUN_DAYS = 180
 KEEP_TYPES = {"article", "review", "letter", "book-chapter"}
 PREPRINT_PREFIXES = ("10.21203/", "10.2139/", "10.26434/", "10.48550/", "10.1101/", "10.22541/", "10.20944/", "10.31219/")
+COVER_TITLE = re.compile(r"\([^()]*\s\d{1,2}/\d{4}\)\s*$")  # "… (Adv. Mater. 10/2026)" = 표지 소개
 SKIP_TITLE = re.compile(r"^\s*(correction|corrigendum|erratum|retraction|author correction|publisher correction|expression of concern)\b", re.I)
 TODO = ["공동1저자(†) 확인 — 1저자에게 묻기", "대표 그림(Fig. 1 또는 TOC) 받아서 올리기 — 파일 이름은 이 논문 파일 이름과 같게", "교신저자(*) 한 번 확인"]
 DRY = "--dry-run" in sys.argv
@@ -64,6 +65,9 @@ def plain_hyphen(t):
 def clean_title(t):
     t = plain_hyphen(html.unescape(t or ""))
     t = re.sub(r"<(?!/?(sub|sup)>)[^>]+>", "", t)  # <sub>, <sup>만 남김
+    # Crossref는 "Cu\n  <sub>2</sub>\n  O"처럼 줄을 바꿔 준다 → "Cu<sub>2</sub>O"
+    t = re.sub(r"\s*\n\s*(?=</?su[bp]>)", "", t)
+    t = re.sub(r"(?<=<su[bp]>)\s*\n\s*|(?<=</su[bp]>)\s*\n\s*", "", t)
     return " ".join(t.split())
 
 
@@ -115,6 +119,8 @@ def main():
             why = f"종류 {w.get('type')}"
         elif SKIP_TITLE.match(title0):
             why = "정정·사과문"
+        elif COVER_TITLE.search(title0):
+            why = "표지 소개"
         if why:
             skipped.append((why, title0[:60], doi))
             continue
