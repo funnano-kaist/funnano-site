@@ -170,7 +170,10 @@ content:
           - name: groups
             label: 구분
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {title}'
             fields:
               - name: title
                 label: 구분 이름
@@ -178,7 +181,10 @@ content:
               - name: people
                 label: 사람
                 type: object
-                list: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{name}'
                 fields:
                   - name: name
                     label: 이름 (영문, 논문 표기와 같게)
@@ -197,7 +203,10 @@ content:
                   - name: history
                     label: 경력
                     type: object
-                    list: true
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: '{period}  {role}'
                     fields:
                       - name: period
                         label: 기간
@@ -213,7 +222,10 @@ content:
           - name: groups
             label: 구분
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {title}'
             fields:
               - name: title
                 label: 구분 이름
@@ -224,7 +236,10 @@ content:
               - name: people
                 label: 사람
                 type: object
-                list: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{name}'
                 fields:
                   - name: name
                     label: 이름 (영문)
@@ -260,7 +275,10 @@ content:
           - name: sections
             label: 항목 (Education, Professional Experience 등)
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{heading}'
             fields:
               - name: heading
                 label: 제목
@@ -290,7 +308,10 @@ content:
       - name: carousel
         label: 슬라이드
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{index}. {alt}'
         fields:
           - name: image
             label: 사진
