@@ -53,20 +53,29 @@ seq: 100000           # 같은 날짜끼리 순서 (클수록 위)
 
 브라우저에서 https://app.pagescms.org → GitHub로 로그인 → `funnano-kaist/funnano-site` 선택.
 왼쪽 메뉴: Publications · News · Gallery · People(Members, Alumni, PI, 볼드 별칭) · Home · Research. 폼 정의는 `.pages.yml`.
-저장하면 GitHub에 커밋되고 1–2분 뒤 사이트에 반영된다.
+### 저장 → 미리보기 → 공개하기 (결정 D17)
+
+1. 폼에서 **Save** → 1–2분 뒤 **미리보기 사이트**에만 반영된다: https://funnano-kaist.github.io/funnano-site/preview/ (각 폼 첫 칸의 👉 링크)
+2. 미리보기 아래쪽 노란 띠에 "공개 전 변경: 논문 1 · News 2"처럼 아직 공개하지 않은 것이 나온다.
+3. 괜찮으면 Pages CMS 왼쪽 메뉴의 **공개하기** → 1–2분 뒤 실제 홈페이지에 나온다. 저장한 내용 **전부**가 함께 공개된다 (비공개 초안 논문은 제외).
+
+- 구조: 저장한 내용 = `main` 브랜치, 공개한 내용 = `published` 브랜치. **Pages CMS에서는 항상 `main`에서 고친다.** `published`는 직접 고치지 않는다.
+- 미리보기 주소는 메뉴·검색에 안 나오지만 주소를 알면 누구나 볼 수 있다.
+- 도메인을 바꾸면 `.pages.yml`과 `scripts/fetch_publications.py`의 미리보기 주소도 바꾼다.
 
 ## 자동으로 도는 것 (`.github/workflows/`)
 
 | 파일 | 언제 | 하는 일 |
 |---|---|---|
-| `build.yml` | main에 저장될 때마다 | `scripts/check_site.py` 검사 → 통과하면 Hugo 빌드 → GitHub Pages 공개. 검사에 걸리면 배포하지 않고 이전 사이트가 그대로 남는다 (Actions 탭에 고칠 것 목록) |
+| `build.yml` | main에 저장될 때마다 | `scripts/check_site.py` 검사 → `scripts/build_site.sh`가 공개 사이트(`published`)와 미리보기(`/preview/`, `main`)를 함께 만들어 올린다. 검사에 걸리면 두 사이트 모두 이전 상태 그대로 (Actions 탭에 고칠 것 목록) |
+| `publish.yml` | "공개하기"를 누를 때 | 검사 → `published`를 지금의 `main`으로 옮김 → `build.yml` 실행 |
 | `fetch.yml` | 매주 월요일 09:00 (Actions 탭에서 수동 실행도 가능) | `scripts/fetch_publications.py` — OpenAlex(교수님 저자 ID)로 새 논문을 찾아 **비공개 초안**으로 추가하고 "새 논문 N편 확인 필요" 이슈를 연다. 마지막 확인일은 `data/fetch_state.yaml` |
 
 알림: 이슈는 `fetch.yml` 맨 위 `NOTIFY_USER`에 적힌 GitHub 아이디에게 배정되고, 그 사람 폰의 GitHub 앱에 푸시가 간다 (앱 Settings → Notifications에서 "배정(Assignments)" 켜기). **담당자가 바뀌면 `NOTIFY_USER`를 고친다.** 확인 안 한 초안을 다시 알리려면 Actions → 주간 논문 수집 → Run workflow에서 "초안 다시 알림"을 켜고 실행.
 
-초안 미리보기: `/draft-preview/` 페이지(`content/draft-preview.md`, `layouts/draft-preview.html`)에 비공개 초안이 공개됐을 때 모양 그대로 나온다. 메뉴·사이트맵에 없고 검색에도 안 잡히지만 주소를 알면 볼 수 있다. **도메인을 바꾸면 `.pages.yml`의 미리보기 링크도 바꾼다.**
+비공개 초안 논문은 미리보기 사이트의 `/preview/draft-preview/`에서만 볼 수 있다 (`content/draft-preview.md`, `layouts/draft-preview.html`).
 
-새 논문 처리: 이슈 알림 → 1저자에게 공동1저자·대표 그림 받기(D11) → Pages CMS에서 † 추가·그림 올리기 → "비공개 (초안)" 끄고 저장.
+새 논문 처리: 이슈 알림 → 1저자에게 공동1저자·대표 그림 받기(D11) → Pages CMS에서 † 추가·그림 올리기 → "비공개 (초안)" 끄고 저장 → 미리보기 확인 → 공개하기.
 
 ## 내 PC에서 미리 보기
 

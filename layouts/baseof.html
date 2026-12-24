@@ -6,7 +6,7 @@
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ site.Params.description }}"/>
 <link href="{{ .Permalink }}" rel="canonical"/>
-{{- if .Params.noindex }}
+{{- if or .Params.noindex site.Params.preview }}
 <meta content="noindex, nofollow" name="robots"/>{{ end }}
 <link rel="stylesheet" href="/css/site.css"/>
 <link rel="stylesheet" href="/css/custom.css"/>
@@ -18,6 +18,8 @@
 {{ block "main" . }}{{ end }}
 {{ partial "footer.html" . }}
 </div>
+{{- if site.Params.preview }}
+{{ partial "preview-bar.html" . }}{{ end }}
 <script>var NeveProperties={"ajaxurl":"","nonce":"","isRTL":"","isCustomize":"","infScroll":"disabled","maxPages":"0","endpoint":"","query":"[]","lang":"en_US"};var neveScrollOffset={"offset":"0"};</script>
 <script src="/js/neve-frontend.js"></script>
 <script src="/js/scroll-to-top.js"></script>

@@ -1,4 +1,4 @@
-{{- /* 비공개 초안 논문을 공개됐을 때 모양 그대로 보여 주는 확인용 페이지. 메뉴·사이트맵에 없고 검색에도 안 잡힌다 (noindex). 주소를 알면 누구나 볼 수 있다. */ -}}
+{{- /* 비공개 초안 논문을 공개됐을 때 모양 그대로 보여 주는 확인용 페이지. 미리보기 사이트(/preview/)에만 있다. 메뉴·사이트맵에 없고 검색에도 안 잡힌다 (noindex). 주소를 알면 누구나 볼 수 있다. */ -}}
 {{ define "main" }}{{ partial "page-open.html" . }}
 {{- $roster := partialCached "roster.html" "roster" -}}
 {{- $drafts := partial "pubs-sorted.html" (dict "drafts" true) }}
@@ -10,7 +10,7 @@
 {{- if $i }}<hr class="wp-block-separator has-alpha-channel-opacity"/>{{ end }}
 {{ partial "pub-entry.html" (dict "p" $p "roster" $roster) }}
 <div style="font-size:13px;line-height:1.7;color:#555;border-left:3px solid #d9b64a;padding-left:12px;margin:0 0 28px">
-{{- with $p.todo }}남은 확인할 일:{{ range . }}<br/>· {{ . }}{{ end }}<br/>{{ else }}확인할 일이 없습니다. 폼에서 <strong>비공개 (초안)</strong>을 끄고 저장하면 공개됩니다.<br/>{{ end }}
+{{- with $p.todo }}남은 확인할 일:{{ range . }}<br/>· {{ . }}{{ end }}<br/>{{ else }}확인할 일이 없습니다. 폼에서 <strong>비공개 (초안)</strong>을 끄고 저장 → 미리보기의 Publications에서 확인 → <strong>공개하기</strong>.<br/>{{ end }}
 <a href="https://app.pagescms.org/github/funnano-kaist/funnano-site/main/collection/publications/entry/data/publications/{{ $p._key }}.yaml" rel="noopener" target="_blank">Pages CMS에서 고치기</a>
 </div>
 {{- end }}

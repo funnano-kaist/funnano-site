@@ -1,0 +1,6 @@
+{{- /* 미리보기 사이트에만 나오는 아래쪽 안내 띠 */ -}}
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fff3c4;border-top:2px solid #d9a300;color:#333;font-size:14px;line-height:1.6;padding:8px 16px;text-align:center">
+<strong>미리보기</strong> · {{ with site.Params.pending }}공개 전 변경: <strong>{{ . }}</strong> — 괜찮으면 Pages CMS 왼쪽 메뉴의 <strong>공개하기</strong>를 누르세요{{ else }}공개된 홈페이지와 같습니다{{ end }} · 반영 {{ (time.Now.UTC.Add (time.ParseDuration "9h")).Format "01-02 15:04" }}
+· <a href="/">미리보기 Home</a> · <a href="/draft-preview/">비공개 초안 논문</a>
+</div>
+<div style="height:70px"></div>

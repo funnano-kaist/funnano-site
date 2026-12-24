@@ -1,4 +1,6 @@
 # 사이트 빌드·배포 — main에 저장(커밋)될 때마다 자동 실행. Actions 탭에서 수동 실행도 가능.
+# 두 사이트를 같이 만든다: 공개 사이트(/) = published 브랜치, 미리보기(/preview/) = main.
+# 그래서 저장만으로는 미리보기만 바뀌고, "공개하기"(publish.yml)를 해야 공개 사이트가 바뀐다 (결정 D17).
 # 검사(scripts/check_site.py)에서 문제가 나오면 배포하지 않는다 → 사이트는 이전 상태 그대로. 실패하면 GitHub가 메일로 알린다.
 # 주소는 GitHub Pages 설정에서 자동으로 정해진다 (지금: funnano-kaist.github.io/funnano-site, 전환 후: funnano.kaist.ac.kr).
 name: 사이트 빌드·배포
@@ -7,6 +9,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:      # publish.yml이 부른다
 
 permissions:
   contents: read
@@ -52,8 +55,14 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
 
-      - name: 사이트 만들기
-        run: hugo --gc --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: 공개된 내용 내려받기 (published 브랜치)
+        uses: actions/checkout@v7
+        with:
+          ref: published
+          path: .published
+
+      - name: 두 사이트 만들기 (공개 + 미리보기)
+        run: bash scripts/build_site.sh "${{ steps.pages.outputs.base_url }}" "$GITHUB_WORKSPACE/.published" "$GITHUB_WORKSPACE/public"
 
       - name: 결과 올리기
         uses: actions/upload-pages-artifact@v5

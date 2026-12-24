@@ -1,5 +1,5 @@
 # Pages CMS 입력 폼 정의 — https://app.pagescms.org 에서 이 저장소를 열면 아래 메뉴가 보인다.
-# 저장하면 GitHub에 커밋되고, 1–2분 뒤 사이트에 반영된다 (.github/workflows/build.yml).
+# 저장하면 GitHub에 커밋되고, 1–2분 뒤 **미리보기 사이트**(/preview/)에 반영된다. "공개하기"를 눌러야 실제 홈페이지에 나온다 (결정 D17).
 media:
   input: static/uploads
   output: /uploads
@@ -7,6 +7,18 @@ media:
 settings:
   content:
     merge: true   # 폼에 없는 항목(seq, aliases 등)은 저장할 때 지우지 않고 그대로 둔다
+
+actions:
+  - name: publish
+    label: 공개하기
+    icon: Rocket01
+    workflow: publish.yml
+    ref: main
+    cancelable: false
+    confirm:
+      title: 홈페이지에 공개할까요?
+      message: 미리보기 사이트에서 확인한 내용 전부가 실제 홈페이지에 나옵니다. 1–2분 걸립니다. (비공개 초안 논문은 나오지 않습니다.)
+      button: 공개하기
 
 content:
   # ---------------- 논문 ----------------
@@ -27,7 +39,7 @@ content:
       - name: draft
         label: 비공개 (초안)
         type: boolean
-        description: "👉 [초안 미리보기 열기](https://funnano-kaist.github.io/funnano-site/draft-preview/) (저장하고 1–2분 뒤 반영). 켜져 있으면 사이트에 안 나온다. 자동 수집된 논문은 켜진 채로 들어온다. **† 확인·그림 올리기 후 끄면 공개.**"
+        description: "👉 [Publications 미리보기](https://funnano-kaist.github.io/funnano-site/preview/publications/) · [비공개 초안 미리보기](https://funnano-kaist.github.io/funnano-site/preview/draft-preview/) — 저장하고 1–2분 뒤 반영. 켜져 있으면 사이트에 안 나온다. 자동 수집된 논문은 켜진 채로 들어온다. **† 확인·그림 올리기 후 끄고 저장 → 미리보기 확인 → 왼쪽 메뉴의 공개하기.**"
       - name: todo
         label: 확인할 일
         type: string
@@ -103,6 +115,7 @@ content:
     fields:
       - name: title
         label: 목록용 제목 (사이트에는 안 나옴)
+        description: "👉 [미리보기 열기](https://funnano-kaist.github.io/funnano-site/preview/news/) — 저장하고 1–2분 뒤 반영. 확인한 뒤 왼쪽 메뉴의 **공개하기**를 눌러야 홈페이지에 나온다."
         type: string
         required: true
       - name: date
@@ -132,9 +145,9 @@ content:
     fields:
       - name: title
         label: 제목
+        description: "👉 [미리보기 열기](https://funnano-kaist.github.io/funnano-site/preview/gallery/) — 저장하고 1–2분 뒤 반영. 확인한 뒤 왼쪽 메뉴의 **공개하기**를 눌러야 홈페이지에 나온다. 예: `Cherry blossom picnic, April 2026`"
         type: string
         required: true
-        description: "예: `Cherry blossom picnic, April 2026`"
       - name: date
         label: 날짜
         type: date
@@ -175,6 +188,7 @@ content:
         fields:
           - name: groups
             label: 구분
+            description: "👉 [미리보기 열기](https://funnano-kaist.github.io/funnano-site/preview/members/) — 저장하고 1–2분 뒤 반영. 확인한 뒤 왼쪽 메뉴의 **공개하기**를 눌러야 홈페이지에 나온다."
             type: object
             list:
               collapsible:
@@ -230,6 +244,7 @@ content:
         fields:
           - name: groups
             label: 구분
+            description: "👉 [미리보기 열기](https://funnano-kaist.github.io/funnano-site/preview/alumni/) — 저장하고 1–2분 뒤 반영. 확인한 뒤 왼쪽 메뉴의 **공개하기**를 눌러야 홈페이지에 나온다."
             type: object
             list:
               collapsible:
@@ -265,6 +280,7 @@ content:
         fields:
           - name: name
             label: 이름
+            description: "👉 [미리보기 열기](https://funnano-kaist.github.io/funnano-site/preview/principal-investigator/) — 저장하고 1–2분 뒤 반영. 확인한 뒤 왼쪽 메뉴의 **공개하기**를 눌러야 홈페이지에 나온다."
             type: string
           - name: photo
             label: 사진
@@ -319,6 +335,7 @@ content:
     fields:
       - name: carousel
         label: 슬라이드
+        description: "👉 [미리보기 열기](https://funnano-kaist.github.io/funnano-site/preview/) — 저장하고 1–2분 뒤 반영. 확인한 뒤 왼쪽 메뉴의 **공개하기**를 눌러야 홈페이지에 나온다."
         type: object
         list:
           collapsible:
@@ -362,6 +379,7 @@ content:
     fields:
       - name: title
         label: 제목
+        description: "👉 [미리보기 열기](https://funnano-kaist.github.io/funnano-site/preview/research/) — 저장하고 1–2분 뒤 반영. 확인한 뒤 왼쪽 메뉴의 **공개하기**를 눌러야 홈페이지에 나온다."
         type: string
       - name: excerpt
         label: 목록 문구

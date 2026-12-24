@@ -90,7 +90,7 @@ def write_report(title, intro, items):
               "1. 1저자에게 공동1저자 여부와 대표 그림 원본을 받는다 (D11).",
               "2. [Pages CMS](https://app.pagescms.org/) → Publications에서 해당 논문을 열어 저자 이름 뒤에 † 추가, 그림 올리기, 교신저자 * 확인. "
               "그림 파일 이름은 올리기 전에 논문 파일 이름과 같게 바꾼다 (예 `data/publications/2026-adfm-79687.yaml` → `2026-adfm-79687.jpg`).",
-              "3. **비공개 (초안)** 를 끄고 확인할 일을 지운 뒤 저장 → 1–2분 뒤 Publications와 Home에 나온다.",
+              "3. **비공개 (초안)** 를 끄고 확인할 일을 지운 뒤 저장 → 1–2분 뒤 [미리보기](https://funnano-kaist.github.io/funnano-site/preview/publications/)에서 확인 → Pages CMS 왼쪽 메뉴의 **공개하기**.",
               "", "다 끝나면 이 이슈를 닫는다."]
     summary = "\n".join(lines)
     if os.environ.get("FETCH_SUMMARY"):
