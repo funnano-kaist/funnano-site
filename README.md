@@ -62,6 +62,8 @@ seq: 100000           # 같은 날짜끼리 순서 (클수록 위)
 | `build.yml` | main에 저장될 때마다 | `scripts/check_site.py` 검사 → 통과하면 Hugo 빌드 → GitHub Pages 공개. 검사에 걸리면 배포하지 않고 이전 사이트가 그대로 남는다 (Actions 탭에 고칠 것 목록) |
 | `fetch.yml` | 매주 월요일 09:00 (Actions 탭에서 수동 실행도 가능) | `scripts/fetch_publications.py` — OpenAlex(교수님 저자 ID)로 새 논문을 찾아 **비공개 초안**으로 추가하고 "새 논문 N편 확인 필요" 이슈를 연다. 마지막 확인일은 `data/fetch_state.yaml` |
 
+알림: 이슈는 `fetch.yml` 맨 위 `NOTIFY_USER`에 적힌 GitHub 아이디에게 배정되고, 그 사람 폰의 GitHub 앱에 푸시가 간다 (앱 Settings → Notifications에서 "배정(Assignments)" 켜기). **담당자가 바뀌면 `NOTIFY_USER`를 고친다.** 확인 안 한 초안을 다시 알리려면 Actions → 주간 논문 수집 → Run workflow에서 "초안 다시 알림"을 켜고 실행.
+
 새 논문 처리: 이슈 알림 → 1저자에게 공동1저자·대표 그림 받기(D11) → Pages CMS에서 † 추가·그림 올리기 → "비공개 (초안)" 끄고 저장.
 
 ## 내 PC에서 미리 보기
