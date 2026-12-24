@@ -8,7 +8,8 @@
 6. 결과가 없어도 data/fetch_state.yaml에 마지막 확인일 기록
 
 키·비밀번호가 필요 없다 (OpenAlex·Crossref 공개 API).
-실행: python scripts/fetch_publications.py [--dry-run]
+실행: python scripts/fetch_publications.py [--dry-run | --pending]
+  --pending  새로 찾지 않고, 이미 들어와 있는 비공개 초안 목록만 만든다 (다시 알림용)
 """
 import datetime
 import glob
@@ -78,6 +79,40 @@ def crossref_date(msg):
             y, m, d = parts[0]
             return datetime.date(y, m, d)
     return None
+
+
+def write_report(title, intro, items):
+    """GitHub 이슈 제목·본문과 출력값을 만든다. items = [(파일 경로, 논문 기록)]"""
+    lines = [intro, ""]
+    for path, rec in items:
+        lines.append(f"- [ ] **{rec['title']}** — *{rec['journal']}*, {rec['date']} · https://doi.org/{rec['doi']} · `data/publications/{os.path.basename(path)}`")
+    lines += ["", "### 할 일 (편마다)",
+              "1. 1저자에게 공동1저자 여부와 대표 그림 원본을 받는다 (D11).",
+              "2. [Pages CMS](https://app.pagescms.org/) → Publications에서 해당 논문을 열어 저자 이름 뒤에 † 추가, 그림 올리기, 교신저자 * 확인. "
+              "그림 파일 이름은 올리기 전에 논문 파일 이름과 같게 바꾼다 (예 `data/publications/2026-adfm-79687.yaml` → `2026-adfm-79687.jpg`).",
+              "3. **비공개 (초안)** 를 끄고 확인할 일을 지운 뒤 저장 → 1–2분 뒤 Publications와 Home에 나온다.",
+              "", "다 끝나면 이 이슈를 닫는다."]
+    summary = "\n".join(lines)
+    if os.environ.get("FETCH_SUMMARY"):
+        with open(os.environ["FETCH_SUMMARY"], "w", encoding="utf-8") as f:
+            f.write(summary + "\n")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"new_count={len(items)}\nissue_title={title}\n")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(summary + "\n")
+
+
+def pending():
+    items = []
+    for f in sorted(glob.glob(os.path.join(PUB_DIR, "*.yaml"))):
+        d = yaml.safe_load(open(f, encoding="utf-8")) or {}
+        if d.get("draft"):
+            items.append((f, {k: d.get(k) or "" for k in ("title", "journal", "date", "doi")}))
+    write_report(f"확인 대기 중인 논문 {len(items)}편",
+                 f"비공개 초안 **{len(items)}편**이 확인을 기다리고 있습니다.", items)
+    print(f"확인 대기 초안 {len(items)}편")
 
 
 def main():
@@ -179,28 +214,10 @@ def main():
             f.write("# 주간 논문 수집 기록 (scripts/fetch_publications.py가 매주 고침)\n")
             yaml.safe_dump(state, f, allow_unicode=True, sort_keys=False)
 
-    # GitHub 이슈 본문과 출력값
-    lines = [f"OpenAlex에서 {since} 이후 논문을 확인했습니다. **새 논문 {len(added)}편**이 비공개 초안으로 들어왔습니다.", ""]
-    for path, rec in added:
-        lines.append(f"- [ ] **{rec['title']}** — *{rec['journal']}*, {rec['date']} · https://doi.org/{rec['doi']} · `data/publications/{os.path.basename(path)}`")
-    lines += ["", "### 할 일 (편마다)",
-              "1. 1저자에게 공동1저자 여부와 대표 그림 원본을 받는다 (D11).",
-              "2. Pages CMS → Publications에서 해당 논문을 열어 저자 이름 뒤에 † 추가, 그림 올리기, 교신저자 * 확인. "
-              "그림 파일 이름은 올리기 전에 논문 파일 이름과 같게 바꾼다 (예 `data/publications/2026-adfm-79687.yaml` → `2026-adfm-79687.jpg`).",
-              "3. **비공개 (초안)** 를 끄고 확인할 일을 지운 뒤 저장 → 1–2분 뒤 Publications와 Home에 나온다.",
-              "", "다 끝나면 이 이슈를 닫는다."]
-    summary = "\n".join(lines)
-    if os.environ.get("FETCH_SUMMARY"):
-        with open(os.environ["FETCH_SUMMARY"], "w", encoding="utf-8") as f:
-            f.write(summary + "\n")
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-            f.write(f"new_count={len(added)}\n")
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-            f.write(summary + "\n")
+    write_report(f"새 논문 {len(added)}편 확인 필요",
+                 f"OpenAlex에서 {since} 이후 논문을 확인했습니다. **새 논문 {len(added)}편**이 비공개 초안으로 들어왔습니다.", added)
     print(f"새 논문 {len(added)}편{' (시험 실행 — 파일 안 씀)' if DRY else ''}")
 
 
 if __name__ == "__main__":
-    main()
+    pending() if "--pending" in sys.argv else main()
