@@ -27,7 +27,7 @@ content:
       - name: draft
         label: 비공개 (초안)
         type: boolean
-        description: "켜져 있으면 사이트에 안 나온다. 자동 수집된 논문은 켜진 채로 들어온다. **† 확인·그림 올리기 후 끄면 공개.** 저장하고 1–2분 뒤 초안 미리보기에서 실제 모양을 볼 수 있다: [초안 미리보기 열기](https://funnano-kaist.github.io/funnano-site/draft-preview/)"
+        description: "👉 [초안 미리보기 열기](https://funnano-kaist.github.io/funnano-site/draft-preview/) (저장하고 1–2분 뒤 반영). 켜져 있으면 사이트에 안 나온다. 자동 수집된 논문은 켜진 채로 들어온다. **† 확인·그림 올리기 후 끄면 공개.**"
       - name: todo
         label: 확인할 일
         type: string
@@ -50,7 +50,7 @@ content:
         label: 저자
         type: text
         required: true
-        description: "논문 순서대로 쉼표로 구분. **공동1저자는 이름 바로 뒤에 †, 교신저자는 \\***. 연구실 사람(PI·Members·Alumni)은 **사이트에서** 자동으로 굵게 나온다 — 이 칸에서는 보통 글씨로 보이는 게 정상. 공동1저자 문구도 자동."
+        description: "논문 순서대로 쉼표로 구분. **공동1저자는 이름 바로 뒤에 †, 교신저자는 별표(`*`)를 붙인다.** 연구실 사람(PI·Members·Alumni)은 **사이트에서** 자동으로 굵게 나온다 — 이 칸에서는 보통 글씨로 보이는 게 정상. 공동1저자 문구도 자동."
       - name: doi
         label: DOI
         type: string
@@ -143,13 +143,13 @@ content:
         label: 사진
         type: image
         list: true
-        description: "여러 장 올릴 수 있다. 첫 장이 목록 사진이 된다. 올리기 전에 파일 이름을 **`날짜_행사-번호`**로 바꾼다 (예 `2026-09-16_homecoming-event-with-alumni-01.jpg`)."
+        description: "여러 장 올릴 수 있다. 첫 장이 목록 사진이 된다. 올리기 전에 파일 이름을 `날짜_행사-번호`로 바꾼다 (예 `2026-09-16_homecoming-event-with-alumni-01.jpg`)."
         options:
           path: static/uploads/gallery
       - name: image
         label: 목록 사진 (선택)
         type: image
-        description: "비우면 첫 사진을 쓴다. 목록에만 쓰는 사진이면 파일 이름을 **`날짜_행사-thumb`**로 (예 `2026-09-16_homecoming-event-with-alumni-thumb.jpg`)."
+        description: "비우면 첫 사진을 쓴다. 목록에만 쓰는 사진이면 파일 이름을 `날짜_행사-thumb`로 (예 `2026-09-16_homecoming-event-with-alumni-thumb.jpg`)."
         options:
           path: static/uploads/gallery
       - name: excerpt
@@ -203,7 +203,7 @@ content:
                   - name: photo
                     label: 사진
                     type: image
-                    description: "올리기 전에 파일 이름을 **영문 이름, 띄어쓰기는 `_`**로 바꾼다 (예 `Sihyun_Joo.jpg`)."
+                    description: "올리기 전에 파일 이름을 영문 이름(띄어쓰기는 `_`)으로 바꾼다 (예 `Sihyun_Joo.jpg`)."
                     options:
                       path: static/uploads/people
                   - name: photo_height
@@ -269,7 +269,7 @@ content:
           - name: photo
             label: 사진
             type: image
-            description: "올리기 전에 파일 이름을 **영문 이름, 띄어쓰기는 `_`**로 바꾼다 (예 `Sihyun_Joo.jpg`)."
+            description: "올리기 전에 파일 이름을 영문 이름(띄어쓰기는 `_`)으로 바꾼다 (예 `Sihyun_Joo.jpg`)."
             options:
               path: static/uploads/people
           - name: positions
@@ -328,7 +328,7 @@ content:
           - name: image
             label: 사진
             type: image
-            description: "올리기 전에 파일 이름을 **`순서_설명`**으로 바꾼다 (예 `07_new-topic.jpg`)."
+            description: "올리기 전에 파일 이름을 `순서_설명`으로 바꾼다 (예 `07_new-topic.jpg`)."
             options:
               path: static/uploads/slides
           - name: alt
@@ -369,7 +369,7 @@ content:
       - name: image
         label: 목록 사진
         type: image
-        description: "올리기 전에 파일 이름을 **`페이지이름-번호`**로 바꾼다 (예 `nanotechnology-02.jpg`)."
+        description: "올리기 전에 파일 이름을 `페이지이름-번호`로 바꾼다 (예 `nanotechnology-02.jpg`)."
         options:
           path: static/uploads/research
       - name: body
