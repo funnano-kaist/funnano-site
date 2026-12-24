@@ -1,7 +1,8 @@
 {{- /* 논문 한 편. 규칙(D11): 명단에 있는 이름 굵게, † 공동1저자 → 아래 문구 자동, 저널 굵게, 날짜 연하게, [Link]=DOI */ -}}
 {{- $p := .p -}}{{- $roster := .roster -}}
 {{- $extra := $p.bold_extra | default slice -}}{{- $skip := $p.bold_skip | default slice -}}
-{{- $parts := split (replaceRE `(, and |, | and )` "\x1f$1\x1f" $p.authors) "\x1f" -}}
+{{- $authors := replaceRE `\s+([†‡*#])` "$1" $p.authors -}}{{- /* "이름 †" → "이름†" */ -}}
+{{- $parts := split (replaceRE `(, and |, | and )` "\x1f$1\x1f" $authors) "\x1f" -}}
 {{- $seps := slice ", and " ", " " and " -}}
 {{- $html := "" -}}{{- $dag := slice -}}
 {{- range $parts -}}
