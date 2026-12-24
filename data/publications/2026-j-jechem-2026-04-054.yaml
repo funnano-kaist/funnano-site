@@ -1,12 +1,19 @@
-draft: true
-todo:
-- 공동1저자(†) 확인 — 1저자에게 묻기
-- 대표 그림(Fig. 1 또는 TOC) 받아서 올리기 — 파일 이름은 이 논문 파일 이름과 같게
-- 교신저자(*) 한 번 확인
-title: Ambient-stable cathode-level solid electrolyte via wetting-controlled surface molecular modification
-journal: Journal of Energy Chemistry
-date: '2026-05-01'
-authors: Do Woong Yoon, Su-Bin Ki, Jeongbin Son, Kwang-Sun Ryu, Jeehyun Hong, Yeon Sik Jung, Jinyoung Chun, Dae Soo Jung*, Jungjae Park*, Kyeong Min Song*
-doi: 10.1016/j.jechem.2026.04.054
 seq: 100000
 source: openalex
+draft: true
+todo:
+  - 공동1저자(†) 확인 — 1저자에게 묻기
+  - 대표 그림(Fig. 1 또는 TOC) 받아서 올리기 — 파일 이름은 이 논문 파일 이름과 같게
+  - 교신저자(*) 한 번 확인
+title: >-
+  Ambient-stable cathode-level solid electrolyte via wetting-controlled surface
+  molecular modification
+journal: Journal of Energy Chemistry
+date: 2026-05-01
+authors: >-
+  Do Woong Yoon, Su-Bin Ki, Jeongbin Son, Kwang-Sun Ryu, Jeehyun Hong, Yeon Sik
+  Jung, Jinyoung Chun, Dae Soo Jung*, Jungjae Park*, Kyeong Min Song*
+doi: 10.1016/j.jechem.2026.04.054
+image: /uploads/publications/jechem.2026.04.054.jpg
+bold_extra: []
+bold_skip: []
