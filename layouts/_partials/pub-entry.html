@@ -9,7 +9,7 @@
   {{- else if . -}}
     {{- $core := partial "name-core.html" . -}}
     {{- if strings.Contains . "†" }}{{ $dag = $dag | append $core }}{{ end -}}
-    {{- if and (or (in $roster $core) (in $extra $core)) (not (in $skip $core)) -}}
+    {{- if and (or (in $roster (partial "name-key.html" $core)) (in $extra $core)) (not (in $skip $core)) -}}
       {{- $html = printf "%s<strong>%s</strong>" $html (htmlEscape .) -}}
     {{- else -}}{{- $html = printf "%s%s" $html (htmlEscape .) -}}{{- end -}}
   {{- end -}}

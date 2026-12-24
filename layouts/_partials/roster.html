@@ -1,6 +1,7 @@
-{{- /* 굵게 표시할 이름 목록: 교수님 + Members + Alumni + bold_names.yaml */ -}}
+{{- /* 굵게 표시할 이름 목록: 교수님 + Members + Alumni + bold_names.yaml (비교용 형태 name-key로 돌려줌) */ -}}
 {{- $r := slice hugo.Data.pi.name -}}
 {{- range hugo.Data.members.groups }}{{ range .people }}{{ $r = $r | append .name }}{{ end }}{{ end -}}
 {{- range hugo.Data.alumni.groups }}{{ range .people }}{{ $r = $r | append .name }}{{ end }}{{ end -}}
 {{- range hugo.Data.bold_names.names }}{{ $r = $r | append . }}{{ end -}}
-{{- return $r -}}
+{{- $k := slice }}{{ range $r }}{{ $k = $k | append (partial "name-key.html" .) }}{{ end -}}
+{{- return $k -}}

@@ -1,0 +1,2 @@
+{{- /* 굵게 표시 비교용: 대소문자·하이픈·띄어쓰기·마침표 차이를 무시. "Seo-Hyun Kim" = "Seo Hyun Kim" = "SeoHyun Kim" */ -}}
+{{- return (partial "name-core.html" . | lower | replaceRE `[^\p{L}]` "") -}}

@@ -50,7 +50,7 @@ content:
         label: 저자
         type: text
         required: true
-        description: "논문 순서대로 쉼표로 구분. **공동1저자는 이름 바로 뒤에 †, 교신저자는 \\***. 연구실 사람은 자동으로 굵게, 공동1저자 문구도 자동."
+        description: "논문 순서대로 쉼표로 구분. **공동1저자는 이름 바로 뒤에 †, 교신저자는 \\***. 연구실 사람(PI·Members·Alumni)은 **사이트에서** 자동으로 굵게 나온다 — 이 칸에서는 보통 글씨로 보이는 게 정상. 공동1저자 문구도 자동."
       - name: doi
         label: DOI
         type: string
@@ -308,7 +308,7 @@ content:
             label: 이름 표기 변형
             type: string
             list: true
-            description: "명단 이름과 논문 표기가 다를 때 추가 (예: `YongJoo Kim`)."
+            description: "명단 이름과 논문 표기가 다를 때 추가 (예: 명단 `Eugene Nammyoung Cho`, 논문 `Eugene N. Cho`). 하이픈·띄어쓰기·대소문자 차이는 자동으로 같은 이름으로 본다."
 
   # ---------------- 페이지 ----------------
   - name: home
