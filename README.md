@@ -55,7 +55,7 @@ seq: 100000           # 같은 날짜끼리 순서 (클수록 위)
 왼쪽 메뉴: Publications · News · Gallery · People(Members, Alumni, PI, 볼드 별칭) · Home · Research. 폼 정의는 `.pages.yml`.
 ### 저장 → 미리보기 → 공개하기 (결정 D17)
 
-1. 폼에서 **Save** → 1–2분 뒤 **미리보기 사이트**에만 반영된다: https://funnano-kaist.github.io/funnano-site/preview/ (각 폼 첫 칸의 👉 링크)
+1. 폼에서 **Save** → 1–2분 뒤 **미리보기 사이트**에만 반영된다: https://funnano-kaist.github.io/funnano-site/preview/ (왼쪽 메뉴 맨 위 **👉 미리보기 열기**. 각 폼 설명에도 링크가 있다)
 2. 미리보기 아래쪽 노란 띠에 "공개 전 변경: 논문 1 · News 2"처럼 아직 공개하지 않은 것이 나온다.
 3. 괜찮으면 Pages CMS 왼쪽 메뉴의 **공개하기** → 1–2분 뒤 실제 홈페이지에 나온다. 저장한 내용 **전부**가 함께 공개된다 (비공개 초안 논문은 제외).
 

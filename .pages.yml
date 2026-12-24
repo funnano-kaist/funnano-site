@@ -21,6 +21,20 @@ actions:
       button: 공개하기
 
 content:
+  # ---------------- 미리보기 (안내와 링크만 있는 화면) ----------------
+  - name: preview
+    label: 👉 미리보기 열기
+    icon: View
+    type: file
+    path: pages-cms/preview.yaml
+    operations: false
+    fields:
+      - name: guide
+        label: 저장한 내용을 공개 전에 확인하는 방법
+        type: text
+        readonly: true
+        description: "👉 **[미리보기 사이트 열기](https://funnano-kaist.github.io/funnano-site/preview/)** — 바로 가기: [Publications](https://funnano-kaist.github.io/funnano-site/preview/publications/) · [News](https://funnano-kaist.github.io/funnano-site/preview/news/) · [Gallery](https://funnano-kaist.github.io/funnano-site/preview/gallery/) · [Members](https://funnano-kaist.github.io/funnano-site/preview/members/) · [Alumni](https://funnano-kaist.github.io/funnano-site/preview/alumni/) · [PI](https://funnano-kaist.github.io/funnano-site/preview/principal-investigator/) · [Research](https://funnano-kaist.github.io/funnano-site/preview/research/) · [비공개 초안 논문](https://funnano-kaist.github.io/funnano-site/preview/draft-preview/)"
+
   # ---------------- 논문 ----------------
   - name: publications
     label: Publications (논문)
