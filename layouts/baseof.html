@@ -6,6 +6,8 @@
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ site.Params.description }}"/>
 <link href="{{ .Permalink }}" rel="canonical"/>
+{{- if .Params.noindex }}
+<meta content="noindex, nofollow" name="robots"/>{{ end }}
 <link rel="stylesheet" href="/css/site.css"/>
 <link rel="stylesheet" href="/css/custom.css"/>
 {{- block "head" . }}{{ end }}

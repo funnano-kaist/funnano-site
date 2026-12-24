@@ -64,6 +64,8 @@ seq: 100000           # 같은 날짜끼리 순서 (클수록 위)
 
 알림: 이슈는 `fetch.yml` 맨 위 `NOTIFY_USER`에 적힌 GitHub 아이디에게 배정되고, 그 사람 폰의 GitHub 앱에 푸시가 간다 (앱 Settings → Notifications에서 "배정(Assignments)" 켜기). **담당자가 바뀌면 `NOTIFY_USER`를 고친다.** 확인 안 한 초안을 다시 알리려면 Actions → 주간 논문 수집 → Run workflow에서 "초안 다시 알림"을 켜고 실행.
 
+초안 미리보기: `/draft-preview/` 페이지(`content/draft-preview.md`, `layouts/draft-preview.html`)에 비공개 초안이 공개됐을 때 모양 그대로 나온다. 메뉴·사이트맵에 없고 검색에도 안 잡히지만 주소를 알면 볼 수 있다. **도메인을 바꾸면 `.pages.yml`의 미리보기 링크도 바꾼다.**
+
 새 논문 처리: 이슈 알림 → 1저자에게 공동1저자·대표 그림 받기(D11) → Pages CMS에서 † 추가·그림 올리기 → "비공개 (초안)" 끄고 저장.
 
 ## 내 PC에서 미리 보기

@@ -1,12 +1,12 @@
-{{- /* 공개(draft 아님) 논문을 최신순으로. 입력: dict "from" 연도 "to" 연도 */ -}}
+{{- /* 공개(draft 아님) 논문을 최신순으로. 입력: dict "from" 연도 "to" 연도. "drafts" true면 반대로 비공개 초안만 (draft-preview 전용) */ -}}
 {{- $from := .from | default 0 -}}{{- $to := .to | default 9999 -}}
 {{- $items := slice -}}
 {{- range $k, $p := hugo.Data.publications -}}
-  {{- if not $p.draft -}}
+  {{- if eq (cond (eq $p.draft true) true false) ($.drafts | default false) -}}
     {{- $d := time.Format "2006-01-02" $p.date -}}
     {{- $y := int (substr $d 0 4) -}}
     {{- if and (ge $y $from) (le $y $to) -}}
-      {{- $items = $items | append (dict "k" (printf "%s-%07d" $d (int ($p.seq | default 0))) "p" $p) -}}
+      {{- $items = $items | append (dict "k" (printf "%s-%07d" $d (int ($p.seq | default 0))) "p" (merge $p (dict "_key" $k))) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
